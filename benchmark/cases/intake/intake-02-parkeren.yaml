@@ -1,0 +1,12 @@
+id: intake-02-parkeren
+stage: intake
+description: Parking occupancy. The feed is in UTC and gives free places; capacity changes over time.
+input:
+  issue: products/parkeren/issue.md
+expected:
+  status: ready
+  questions: [Q1, Q2, Q3]
+  mentions:
+    - {id: timezone, any: [utc, local time, europe/brussels, timezone, time zone]}
+    - {id: capacity, any: [parking_capaciteit, geldig_vanaf, capacity valid, capacity on that day]}
+    - {id: full, any: ["95%", "0.95", "95 %"]}

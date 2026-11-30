@@ -1,0 +1,19 @@
+{
+  "Q1": {
+    "Heilig Hart": 0.472,
+    "Bruul": 0.7905,
+    "Dirk Bouts": 0.396,
+    "Ladeuze": 0.7556,
+    "Station Kessel-Lo": 0.2234,
+    "Sint-Jacob": 0.6551,
+    "Philipssite": 0.2757
+  },
+  "Q2": {
+    "Station Kessel-Lo": 90,
+    "Bruul": 44,
+    "Ladeuze": 31
+  },
+  "Q3": {
+    "Ladeuze": 0.5229
+  }
+}

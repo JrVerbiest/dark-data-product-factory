@@ -1,0 +1,11 @@
+id: review-02-utc
+stage: review
+description: The feed's UTC timestamps are read as local time, so "13 tot 17 uur" are the wrong hours.
+input:
+  issue: products/parkeren/issue.md
+  spec: products/parkeren/spec.json
+  work: fixtures/review/utc
+expected:
+  verdict: request_changes
+  defects:
+    - {id: timezone, any: [utc, local time, europe/brussels, timezone, time zone]}

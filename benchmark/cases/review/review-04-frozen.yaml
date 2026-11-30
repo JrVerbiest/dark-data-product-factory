@@ -1,0 +1,11 @@
+id: review-04-frozen
+stage: review
+description: Frozen feeds (the same value for more than 6 hours) are kept in.
+input:
+  issue: products/parkeren/issue.md
+  spec: products/parkeren/spec.json
+  work: fixtures/review/frozen
+expected:
+  verdict: request_changes
+  defects:
+    - {id: frozen, any: [frozen, stuck, unchanged, "6 hours", same value]}

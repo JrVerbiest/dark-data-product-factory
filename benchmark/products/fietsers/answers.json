@@ -1,0 +1,24 @@
+{
+  "Q1": {
+    "fietsers": 6492.0,
+    "autos": 1063.0
+  },
+  "Q2": {
+    "Broekstraat": 0.5634,
+    "Brusselsestraat": 0.8102,
+    "Constantin Meunierstraat": 0.7708,
+    "Diestsesteenweg": 0.1008,
+    "Emile Mathieustraat": 0.8399,
+    "Eénmeilaan": 0.0663,
+    "Gemeentestraat": 0.1717,
+    "Leopold Decouxlaan": 0.249,
+    "Locomotievenstraat": 0.8982,
+    "Riddersstraat": 0.7029,
+    "Stadionlaan": 0.2125,
+    "Tiensevest": 0.1227
+  },
+  "Q3": {
+    "droog": 6737.0,
+    "regen": 5791.0
+  }
+}

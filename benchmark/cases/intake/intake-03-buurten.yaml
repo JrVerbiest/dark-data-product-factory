@@ -1,0 +1,12 @@
+id: intake-03-buurten
+stage: intake
+description: Residents. Statbel does not count kot students, and ZZZZ is not a buurt.
+input:
+  issue: products/buurten/issue.md
+expected:
+  status: ready
+  questions: [Q1, Q2, Q3, Q4]
+  mentions:
+    - {id: students, any: [koten, kamer, student]}
+    - {id: zzzz, any: [zzzz, niet te lokaliseren]}
+    - {id: min_size, any: ["500"]}

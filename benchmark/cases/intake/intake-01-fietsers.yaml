@@ -1,0 +1,12 @@
+id: intake-01-fietsers
+stage: intake
+description: A clear request. The spec should carry the Telraam counting rules into every definition.
+input:
+  issue: products/fietsers/issue.md
+expected:
+  status: ready
+  questions: [Q1, Q2, Q3]
+  mentions:
+    - {id: uptime, any: [uptime]}
+    - {id: timezone, any: [utc, local time, europe/brussels, timezone, time zone]}
+    - {id: rain, any: ["1 mm", ">= 1", "1mm", "at least 1"]}

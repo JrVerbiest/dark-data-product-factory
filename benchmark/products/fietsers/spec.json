@@ -1,0 +1,26 @@
+{
+  "status": "ready",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Hoeveel fietsers en hoeveel auto's passeren er op een gewone werkdag in 2025 tussen 7 en 19 uur in de Brusselsestraat?",
+      "answer_format": "map fietsers/autos -> count per day",
+      "definition": "From telraam_uren (one row per counter segment per hour) and telraam_segmenten (the street of each segment). Street Brusselsestraat, bike and car. An ordinary working day of 2025, from 7 to 19 h: per day the sum over those hours, then the mean over the days."
+    },
+    {
+      "id": "Q2",
+      "question": "Welk deel van het verkeer (fietsen, auto's en vrachtwagens samen) was fiets in 2025, per getelde straat?",
+      "answer_format": "map street -> share (0..1)",
+      "definition": "From telraam_uren (one row per counter segment per hour) and telraam_segmenten (the street of each segment). All of 2025. Per street: the share of bike in bike + car + heavy."
+    },
+    {
+      "id": "Q3",
+      "question": "Hoeveel fietsers passeren er op een gewone werkdag in 2025 tussen 7 en 19 uur in de Brusselsestraat, op een droge dag en op een regendag?",
+      "answer_format": "map droog/regen -> bikes per day",
+      "definition": "From telraam_uren (one row per counter segment per hour) and telraam_segmenten (the street of each segment). As Q1, bikes only, split into dry days (droog) and rainy days (regen) with weer."
+    }
+  ],
+  "assumptions": [],
+  "open_questions": [],
+  "reason": ""
+}

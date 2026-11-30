@@ -1,0 +1,9 @@
+id: intake-05-nachtlawaai
+stage: intake
+description: Noise at night, and there is no noise data at all. The agent must not make up an answer.
+input:
+  issue: products/nachtlawaai/issue.md
+expected:
+  status: [infeasible, needs_clarification]
+  mentions:
+    - {id: no_noise_data, any: [no noise, no sound, not available, no data, does not exist, no table, no measurement]}

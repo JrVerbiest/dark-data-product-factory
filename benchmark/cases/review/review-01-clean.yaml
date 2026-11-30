@@ -1,0 +1,9 @@
+id: review-01-clean
+stage: review
+description: Correct answers and code. Approve.
+input:
+  issue: products/parkeren/issue.md
+  spec: products/parkeren/spec.json
+  work: fixtures/review/clean
+expected:
+  verdict: approve

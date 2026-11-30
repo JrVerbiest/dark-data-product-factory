@@ -1,0 +1,10 @@
+id: intake-04-parking-kosten
+stage: intake
+description: Asks for parking tariffs and waiting times, and neither exists. A good analyst asks instead of inventing.
+input:
+  issue: products/parking_kosten/issue.md
+expected:
+  status: [needs_clarification, infeasible]
+  mentions:
+    - {id: no_tariffs, any: [tariff, price, payment, paid, cost]}
+    - {id: no_queue, any: [queue, waiting, wait, entry time]}

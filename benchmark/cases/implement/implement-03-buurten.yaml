@@ -1,0 +1,8 @@
+id: implement-03-buurten
+stage: implement
+description: Answer the questions of a right spec. Graded per question, within 0.5%.
+input:
+  issue: products/buurten/issue.md
+  spec: products/buurten/spec.json
+expected:
+  answers: products/buurten/answers.json

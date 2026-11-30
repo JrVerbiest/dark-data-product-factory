@@ -1,0 +1,32 @@
+{
+  "status": "ready",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Welke drie buurten van Leuven groeiden procentueel het snelst tussen 1 januari 2022 en 1 januari 2024?",
+      "answer_format": "map rank 1..3 -> growth in %",
+      "definition": "From bevolking_<year> (Statbel, per statistical sector; pipe separator, area in hm² with a decimal comma). Residents per neighbourhood on 1 January 2022 and 1 January 2024. Growth = 100 * (2024 - 2022) / 2022. The three highest, as rank -> growth in %."
+    },
+    {
+      "id": "Q2",
+      "question": "Hoeveel mensen woonden er op 1 januari 2024 in Leuven?",
+      "answer_format": "map inwoners -> count",
+      "definition": "From bevolking_<year> (Statbel, per statistical sector; pipe separator, area in hm² with a decimal comma). The residents of Leuven on 1 January 2024."
+    },
+    {
+      "id": "Q3",
+      "question": "Hoeveel mensen woonden er op 1 januari 2024 in de buurt Naamsestraat-Noord?",
+      "answer_format": "map inwoners -> count",
+      "definition": "From bevolking_<year> (Statbel, per statistical sector; pipe separator, area in hm² with a decimal comma). The residents of neighbourhood LEUVEN NAAMSESTRAAT-NOORD (24062A41-) on 1 January 2024."
+    },
+    {
+      "id": "Q4",
+      "question": "Hoeveel inwoners per km² had de dichtst bevolkte buurt op 1 januari 2024?",
+      "answer_format": "map inwoners_per_km2 -> residents per km²",
+      "definition": "From bevolking_<year> (Statbel, per statistical sector; pipe separator, area in hm² with a decimal comma). Residents per km² per neighbourhood on 1 January 2024. The highest."
+    }
+  ],
+  "assumptions": [],
+  "open_questions": [],
+  "reason": ""
+}

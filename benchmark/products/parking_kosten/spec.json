@@ -1,0 +1,10 @@
+{
+  "status": "needs_clarification",
+  "questions": [],
+  "assumptions": [],
+  "open_questions": [
+    "What a visitor paid needs tariffs or payments per parking session. Where are they kept?",
+    "Waiting time at the entrance needs entry and queue times. Is there such a feed?"
+  ],
+  "reason": "The data has occupancy per hour, but no tariffs or payments and no queue or entry times."
+}
