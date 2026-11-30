@@ -35,7 +35,7 @@ flowchart TD
 
 | Who | On the slide |
 |---|---|
-| Bram Wouters, city data officer | Leuven is more than the centre · A working day is not a holiday · Rain is a millimetre · One number per question · Everyone who lives here is a resident · A neighbourhood is a statistical sector · Nobody lives in ZZZZ · The neighbourhood monitor starts at 500 · New sectors in 2025 · Our own work orders are not reports |
+| Bram Wouters, city data officer | Leuven is more than the centre · A working day is not a holiday · Rain is a millimetre · One number per question · Everyone who lives here is a resident · A neighbourhood is a statistical sector · Nobody lives in ZZZZ · The neighbourhood monitor starts at 500 · New sectors in 2025 · Our own crew is not a resident · Five reports can be one problem |
 | Ilse Maes, mobility (parking) | The feed runs on UTC · Full is not 100% · A stuck number is a dead feed |
 | Sara Janssens, housing (student rooms) | Statbel doesn't see our students · A studio is not a student room |
 | Koen De Smet, Telraam volunteer | The counter runs on UTC · Half an hour is no hour · Never correct twice · In the dark, a bike is just traffic · A day with a gap is no day |
