@@ -12,7 +12,7 @@ cp -r agents/implement agents/implement-ourteam
 ```
 
 1. **Benchmark.** Add a case of your own in `benchmark/cases/<station>/`, then run
-   `factory bench run implement --agent agents/implement-ourteam --label v1 --repeat 3`
+   `factory bench run implement --agent agents/implement-ourteam --label v1 --repeats 3`
 2. **Traces.** Open the runs that lost points in Phoenix (http://localhost:6006), or read
    `runs/bench-…/<case>-r<n>/trace.jsonl`. What went wrong?
 3. **Context.** Change one thing: the instructions, a skill, a tool, an MCP server.

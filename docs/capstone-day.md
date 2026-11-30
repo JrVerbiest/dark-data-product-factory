@@ -59,7 +59,7 @@ Ties: lower cost, then shorter duration.
 
 ### Notes
 
-**Benchmark.** `factory bench run implement --agent agents/<x> --label v1 --repeat 3`, then
+**Benchmark.** `factory bench run implement --agent agents/<x> --label v1 --repeats 3`, then
 `factory bench report`. Your cases and every file they need live under `benchmark/cases/`; see
 [benchmark.md](benchmark.md).
 

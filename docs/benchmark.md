@@ -1,11 +1,13 @@
 # The benchmark
 
 ```bash
-factory bench run <station> [--case <id>] [--repeat 3] [--agent agents/<x>] [--label v2]
+factory bench run <station> [--case <id>] [--repeats 3] [--agent agents/<x>] [--label v2]
 factory bench run <station> --oracle      # grade the right answers: always 1.0
 factory bench report [--stage <station>]  # every recorded run, best first
 factory bench check benchmark/cases/<station>/<case>.yaml   # is my case valid?
 ```
+
+`<station>` is `intake`, `implement`, `review`, or `line`: a question through the whole line.
 
 Each run creates `runs/bench-<time>-<station>-<label>/<case>-r<n>/` with the workspace, the task,
 the trace and `summary.json` with every grade. With Phoenix running, every run is also a trace at
@@ -13,7 +15,25 @@ http://localhost:6006, one session per benchmark run.
 
 ## A case
 
-A YAML file in `benchmark/cases/<station>/`, readable on its own:
+The simplest case is a line case, written like a task in the agent-evaluation course: a question,
+the answer in words, and a grading block. It runs the question through the whole line, the way the
+final does.
+
+```yaml
+# benchmark/cases/line/line-01-gemeentestraat.yaml
+id: line-01-gemeentestraat
+stage: line
+question: Hoeveel fietsers passeren er op een gewone werkdag in 2025 tussen 7 en 19 uur in de Gemeentestraat?
+answer: 970 per working day. The counter in the Gemeentestraat has many gaps.
+grading:
+  type: number
+  value: 970              # or values: {Ladeuze: 1407, Sint-Maartensdal: 1416} for several numbers
+```
+
+Only `type: number`: the factory grades numbers. `tolerance` is relative, 0.005 by default (as in
+the final), not absolute as in the course.
+
+A station case grades one agent and names its input files:
 
 ```yaml
 id: review-03-capacity
@@ -37,6 +57,7 @@ next to them under `benchmark/cases/`: that folder is what the final takes from 
 | intake | a request | the status: ready, needs clarification or infeasible (2); every question in the spec (1); each rule the spec must mention (1 each) |
 | implement | a request and a spec of its questions | per question, the share of values within 0.5% of the right answer (1 each) |
 | review | a request, a spec, answers and the code | the verdict (2); each planted bug named in a finding (1 each) |
+| line | a question | the number, within the tolerance; a map scores the share of its values that are right |
 
 An intake case needs no spec of its own: the right answer is built from `status`, `questions` and
 `mentions`.
@@ -51,14 +72,37 @@ tests that, `pytest` tests it for every case, and the final counts your valid ne
 
 ## Writing your own cases
 
-Good cases come from failures you saw in the traces.
+Good cases come from failures you saw in the traces, and from rules in the interviews. Start with a
+line case: it needs no other files.
 
-- **Same rule, new question.** A request about another table with the same trap (uptime, UTC,
-  the ZZZZ sector) tells you whether the agent learnt the rule or the case.
+**A line case** (10 minutes)
+1. Pick a rule, and a question it changes: another street, neighbourhood or parking than the
+   practice requests.
+2. Work out the right number yourself, with SQL on `data/raw/` (`duckdb`, or the agents' `run_sql`).
+   Check it on a few rows by hand. A right answer can't be 0: doing nothing also scores 0.
+3. Write `benchmark/cases/line/<id>.yaml` like the example above.
+4. `factory bench check benchmark/cases/line/<id>.yaml`, then `factory bench run line --case <id>`.
+
+**An intake case** (10 minutes): a request in `issue.md` next to the case, and in the YAML the
+status you expect, the question ids, and words the spec must mention for each rule
+(`mentions: [{id: gap, any: [gap, missing hour]}]`). Copy `cases/intake/intake-03-buurten.yaml`.
+
+**A review case** (20 minutes)
+1. Copy `fixtures/review/clean/` to a folder next to your case, and plant one mistake in
+   `analysis.py`.
+2. Make `answers.json` match the mistake. From the repository root:
+   `mkdir -p /tmp/try && cp -r data/raw /tmp/try/data && (cd /tmp/try && $OLDPWD/.venv/bin/python $OLDPWD/<folder>/analysis.py)`,
+   then copy `/tmp/try/output/answers.json` into your folder.
+3. Copy `cases/review/review-02-utc.yaml`: `work` is your folder, `defects` the words a finding must use.
+
+**An implement case**: a request and a spec of its questions, plus the right `answers.json`. Most
+work; a line case tests the same answers through the whole line.
+
+Tips:
+- **Same rule, new question.** Another table or street with the same trap tells you whether the
+  agent learnt the rule or the case.
 - **Clean controls.** For every "find the bug" case, have a clean one. Otherwise an agent that
   always requests changes wins.
-- **An implement case needs right answers.** Compute them with a script you trust, and check the
-  numbers by hand on a few rows.
 
 ## The whole line
 
@@ -77,5 +121,5 @@ have, or use a word without understanding. Read the `detail` of a low grade befo
 
 ## Noise, cost and repeats
 
-Agents are not deterministic. One run tells you almost nothing: use `--repeat 3` and look at the
+Agents are not deterministic. One run tells you almost nothing: use `--repeats 3` and look at the
 spread before you call something better. Watch cost and turns next to the score.

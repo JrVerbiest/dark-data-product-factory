@@ -14,7 +14,7 @@ from rich.table import Table
 from factory import paths
 
 console = Console()
-STATIONS = ["intake", "implement", "review"]
+STATIONS = ["intake", "implement", "review", "line"]
 
 
 @click.group()
@@ -82,10 +82,10 @@ def bench() -> None:
 @bench.command("run")
 @click.argument("stage", type=click.Choice(STATIONS))
 @click.option("--agent", "agent_dir", type=click.Path(exists=True, path_type=Path), default=None,
-              help="Agent folder to benchmark (default: agents/<stage>)")
+              help="Agent folder to benchmark (default: agents/<stage>; for line: the folder with line.yaml)")
 @click.option("--case", "cases", multiple=True, help="Only these case ids (prefix match)")
 @click.option("--oracle", is_flag=True, help="Grade the right answers instead of running an agent")
-@click.option("--repeat", default=1, show_default=True, help="Runs per case (agents are not deterministic)")
+@click.option("--repeat", "--repeats", "repeat", default=1, show_default=True, help="Runs per case (agents are not deterministic)")
 @click.option("--parallel", default=3, show_default=True)
 @click.option("--suite", type=click.Path(exists=True, path_type=Path), default=None,
               help="Another case folder (e.g. cases you keep out of the repository)")

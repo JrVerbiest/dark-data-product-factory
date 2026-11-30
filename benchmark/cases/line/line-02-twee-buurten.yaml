@@ -1,0 +1,10 @@
+id: line-02-twee-buurten
+stage: line
+question: Hoeveel mensen woonden er op 1 januari 2024 in de buurten Ladeuze en Sint-Maartensdal?
+answer: Ladeuze 1407, Sint-Maartensdal 1416, counting everyone who lives there.
+tags: [residents]
+grading:
+  type: number
+  values:
+    Ladeuze: 1407
+    Sint-Maartensdal: 1416

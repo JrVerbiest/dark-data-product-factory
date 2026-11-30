@@ -19,25 +19,30 @@ from typing import Any
 from benchmark.core import Case, Grade, Stage, grades_json, load_cases, weighted
 from benchmark.stages.implement import Implement
 from benchmark.stages.intake import Intake
+from benchmark.stages.line import Line
 from benchmark.stages.review import ReviewStage
 from factory import paths, workspace
 
-STAGES: dict[str, Stage] = {s.name: s for s in [Intake(), Implement(), ReviewStage()]}
+STAGES: dict[str, Stage] = {s.name: s for s in [Intake(), Implement(), ReviewStage(), Line()]}
 
 
 async def run_case(stage: Stage, case: Case, bench_dir: Path, agent_dir: Path | None, oracle: bool,
                    judge: bool, rep: int) -> dict[str, Any]:
     run_dir = bench_dir / f"{case.id}-r{rep}"
-    ws = await asyncio.to_thread(workspace.create, run_dir)
-    ctx = await asyncio.to_thread(stage.setup, case, ws)
     meta = {"run_id": run_dir.name, "stage": stage.name, "case": case.id, "repeat": rep,
             "started_at": datetime.now().isoformat(timespec="seconds")}
     t0 = time.time()
+    if not oracle and hasattr(stage, "run"):  # the line stage runs the whole line in its own workspace
+        summary = {**meta, **await stage.run(case, run_dir, agent_dir)}
+        ws = run_dir / "workspace"
+    else:
+        ws = await asyncio.to_thread(workspace.create, run_dir)
+        ctx = await asyncio.to_thread(stage.setup, case, ws)
     if oracle:
         await asyncio.to_thread(stage.oracle, case, ws)
         summary = {**meta, "agent": "oracle", "agent_fingerprint": "oracle", "status": "ok", "total_cost_usd": 0.0,
                    "num_turns": 0, "duration_ms": int((time.time() - t0) * 1000)}
-    else:
+    elif not hasattr(stage, "run"):
         from factory.runner import run_agent
 
         summary = await run_agent(agent_dir or paths.AGENTS / stage.agent, ws, run_dir,

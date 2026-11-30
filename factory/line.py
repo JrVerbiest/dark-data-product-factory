@@ -37,12 +37,12 @@ def config(agents_dir: Path | None = None) -> dict[str, Any]:
 
 
 async def run_line(issue: Path, agents: dict[str, Path] | None = None, max_rework: int | None = None,
-                   agents_dir: Path | None = None) -> dict[str, Any]:
+                   agents_dir: Path | None = None, run_dir: Path | None = None) -> dict[str, Any]:
     cfg = config(agents_dir)
     max_rework = cfg["max_rework"] if max_rework is None else max_rework
     stations = cfg["stations"]
     agent_dir = {s: (agents_dir or paths.AGENTS) / s for s in stations} | (agents or {})
-    run_dir = paths.RUNS / workspace.new_run_id("line")
+    run_dir = run_dir or paths.RUNS / workspace.new_run_id("line")
     ws = workspace.create(run_dir)
     shutil.copy(issue, ws / "input" / "issue.md")
     tpl = answers.template(issue.read_text())

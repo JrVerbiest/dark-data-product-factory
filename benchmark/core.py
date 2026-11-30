@@ -36,6 +36,10 @@ class Case:
     @classmethod
     def load(cls, path: Path) -> Case:
         raw = yaml.safe_load(path.read_text())
+        if "question" in raw:  # a line case, in the agent-evaluation course's shape
+            raw = {"id": raw["id"], "stage": raw.get("stage", "line"), "description": raw.get("answer", ""),
+                   "input": {"question": raw["question"]}, "expected": {"grading": raw["grading"]},
+                   "tags": raw.get("tags", [])}
         return cls(path=path, tags=raw.pop("tags", []), **raw)
 
     def resolve(self, rel: str) -> Path:

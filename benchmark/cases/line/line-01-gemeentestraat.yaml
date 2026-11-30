@@ -1,0 +1,8 @@
+id: line-01-gemeentestraat
+stage: line
+question: Hoeveel fietsers passeren er op een gewone werkdag in 2025 tussen 7 en 19 uur in de Gemeentestraat?
+answer: 970 per working day. The counter in the Gemeentestraat has many gaps, so how days with a gap are handled matters.
+tags: [telraam]
+grading:
+  type: number
+  value: 970
