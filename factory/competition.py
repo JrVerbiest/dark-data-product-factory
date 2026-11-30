@@ -19,8 +19,10 @@ from factory import answers, paths, workspace
 
 # Points per component (sum = 100). Efficiency: full marks at or below the first value, zero at or
 # above the second, and scaled by correctness. Calibrate on a baseline run before the day.
-POINTS = {"correctness": 70, "efficiency": 15, "benchmark": 15}
-COST_USD = (0.035, 0.21)   # half and three times the baseline line ($0.07 a run with Haiku 5.5, 2026-11-28)
+POINTS = {"correctness": 70, "efficiency": 15, "benchmark": 10, "governance": 5}
+# Zero from three times the baseline line ($0.07 a run with Haiku 5.5, 2026-11-28). Full marks only
+# at a cent, far below the baseline, so work moved out of the model keeps paying.
+COST_USD = (0.01, 0.21)
 DURATION_S = (180.0, 900.0)  # baseline ~4 min in CI (3 min line + setup): full marks to 3, zero from 15. Check on a CI run
 BENCHMARK_CASES = 3  # new, valid benchmark cases needed for full marks
 
@@ -35,10 +37,33 @@ def export_submission(dest: Path) -> Path | None:
     shutil.copy(summaries[-1], dest / "line_summary.json")
     if (a := run / "workspace" / "output" / "answers.json").is_file():
         shutil.copy(a, dest / "answers.json")
+    if (m := run / "workspace" / MANIFEST).is_file():
+        shutil.copy(m, dest / "manifest.json")
     for s in run.glob("*/summary.json"):
         (dest / "runs" / s.parent.name).mkdir(parents=True, exist_ok=True)
         shutil.copy(s, dest / "runs" / s.parent.name / "summary.json")
     return dest
+
+
+MANIFEST = Path("output") / "dbt" / "target" / "manifest.json"  # where the line leaves its dbt project's manifest
+
+
+def governance(manifest: Path) -> tuple[float, str]:
+    """How well the delivered dbt project is described and tested: the mean of the share of models
+    with a description and the share of declared columns with a test. The same numbers as checkup's
+    `dbt_models_with_description` / `dbt_models` and `dbt_column_test_coverage`. Reads JSON only."""
+    try:
+        nodes = list(json.loads(manifest.read_text())["nodes"].values())
+        models = [n for n in nodes if n.get("resource_type") == "model"]
+        columns = {(m["unique_id"], c) for m in models for c in m.get("columns") or {}}
+        tested = {(n.get("attached_node"), n.get("column_name")) for n in nodes if n.get("resource_type") == "test"}
+        described = sum(1 for m in models if (m.get("description") or "").strip())
+    except Exception:  # noqa: BLE001 - no manifest, or not a manifest: no governance points
+        return 0.0, "no dbt manifest at output/dbt/target/manifest.json"
+    if not models:
+        return 0.0, "the dbt project has no models"
+    d, t = described / len(models), (len(columns & tested) / len(columns) if columns else 0.0)
+    return (d + t) / 2, f"{len(models)} models: {d:.0%} described, {t:.0%} of {len(columns)} declared columns tested"
 
 
 def valid_case(path: Path) -> tuple[bool, str]:
@@ -88,6 +113,10 @@ def score(submission: Path, right: Path, duration_s: float | None = None, cost_u
     ok = sum(1 for v in (cases or {}).values() if v[0])
     part["benchmark"] = min(ok, BENCHMARK_CASES) / BENCHMARK_CASES
     detail["benchmark"] = f"{ok} of {len(cases or {})} new cases valid (need {BENCHMARK_CASES})"
+
+    share, why = governance(submission / "manifest.json")
+    part["governance"] = part["correctness"] * share
+    detail["governance"] = why + ", scaled by correctness"
 
     points = {k: round(POINTS[k] * part[k], 1) for k in POINTS}
     return {"total": round(sum(points.values()), 1), "points": points, "max": POINTS, "detail": detail,

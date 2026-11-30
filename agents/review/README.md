@@ -19,6 +19,13 @@ A review that sends good answers back costs a round for nothing.
 5. **A second checker station** (`agents/line.yaml`) for one kind of mistake, if the benchmark
    says it is worth the cost.
 
+**Challenge.** The baseline reviewer reads code and reruns queries with the model: the most
+expensive way to check. Most of what it looks for can be computed: `dbt build` says which tests
+fail, `checkup run` says how well the project is described and tested (see `checkup plugins` for
+the dbt metrics), and the shape of `answers.json` is a function call. How much of a review is left
+for the model once those have run? The review cases still have to pass: a finding has to name the
+mistake. Compare dollars per run at the same score.
+
 **Cases to add** (`benchmark/cases/review/`, see `docs/benchmark.md`)
 - **One planted mistake per rule.** Copy `fixtures/review/clean/`, break one rule from the videos
   in `analysis.py`, and make `answers.json` match the mistake.

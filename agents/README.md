@@ -73,6 +73,14 @@ base_agent(
 Every agent gets a hook that refuses tool calls outside its workspace. Python packages are those in
 `pyproject.toml`: the final installs the organisers' lock file, not yours.
 
+## Tokens or tools
+
+Each README lists **steps to try**: they need a text editor and, from the tools on, a few lines of
+Python. Start there if this is new to you. Each also has a **challenge**, for teams that have built
+agents before: move work the model does on every run into something that runs without it (dbt,
+MetricFlow, duckdb, checkup, your own code). The challenges say what to reach and how it is measured, not how
+to build it. `dbt`, `mf` (MetricFlow) and `checkup` are on the PATH of the agents' shell; `duckdb` is a Python package.
+
 ## Adding a station
 
 Add a folder with an `agent.py` and list it in `agents/line.yaml`:

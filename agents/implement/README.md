@@ -23,6 +23,13 @@ applied, or a messy file read the wrong way.
    the final (`mcp`, `duckdb`, `pandas`).
 6. **Reasoning** (`effort="low"`), or a higher `max_tool_calls` if traces stop mid-analysis.
 
+**Challenge.** Every run, the model writes SQL for rules that never change. Put the rules in a dbt
+project under `agents/` (models with a description and tests, on the CSV files), get it into the
+workspace and built, and let the agent select from the models. The project it leaves in
+`output/dbt/` is what the governance points read (`output/dbt/target/manifest.json`), and
+`dbt build` fails when a test fails, before a reviewer has spent a token. How few model turns does
+an answer take when the definitions already exist? What is left for the model to do?
+
 **Cases to add**
 - Mostly **line cases** (`benchmark/cases/line/`): a question and the right number. Quick to write,
   and they test the whole line. See `docs/benchmark.md`.

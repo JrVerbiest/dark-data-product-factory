@@ -2,7 +2,21 @@
   "version": "2.0.0",
   // These run when the folder opens, once you allow automatic tasks: VS Code asks the first time.
   // opencode doesn't start from here: press Ctrl+Esc to open it next to the editor.
+  "inputs": [
+    { "id": "station", "type": "pickString", "description": "Which station?", "options": ["intake", "implement", "review", "line"] },
+    { "id": "request", "type": "pickString", "description": "Which practice request?", "options": ["fietsers", "parkeren", "buurten"] },
+    { "id": "label", "type": "promptString", "description": "A name for this version (shows up in the report)", "default": "v1" }
+  ],
   "tasks": [
+    // Terminal > Run Task: the commands of the loop, without typing them.
+    { "label": "Factory: benchmark a station (3 runs)", "type": "shell", "problemMatcher": [],
+      "command": ".venv/bin/factory bench run ${input:station} --repeats 3 --label ${input:label}" },
+    { "label": "Factory: benchmark report", "type": "shell", "problemMatcher": [],
+      "command": ".venv/bin/factory bench report" },
+    { "label": "Factory: run the whole line on a practice request", "type": "shell", "problemMatcher": [],
+      "command": ".venv/bin/factory line --issue benchmark/products/${input:request}/issue.md" },
+    { "label": "Factory: score the latest line run", "type": "shell", "problemMatcher": [],
+      "command": ".venv/bin/factory score \"$(dirname \"$(ls runs/*/line_summary.json | tail -1)\")\"" },
     {
       "label": "opencode",
       "type": "shell",

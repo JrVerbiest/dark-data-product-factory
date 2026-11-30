@@ -54,6 +54,8 @@ def score(run_dir: Path, right: Path | None) -> None:
     sub = run_dir / "submission"
     (sub / "runs").mkdir(parents=True, exist_ok=True)
     (sub / "answers.json").write_text(json.dumps(summary.get("answers")))
+    if (m := run_dir / "workspace" / competition.MANIFEST).is_file():
+        (sub / "manifest.json").write_text(m.read_text())
     for s in run_dir.glob("*/summary.json"):
         (sub / "runs" / s.parent.name).mkdir(exist_ok=True)
         (sub / "runs" / s.parent.name / "summary.json").write_text(s.read_text())

@@ -357,9 +357,12 @@ clicks: 4
     <rect x="601" y="262" width="127" height="28" rx="2" class="dg-block-soft"/>
     <text x="609" y="281" style="font-size: 14px; font-weight: 700; fill: #080635">15</text>
     <text x="601" y="308" class="dg-note" style="font-size: 11.5px">Efficiency</text>
-    <rect x="731" y="262" width="127" height="28" rx="2" class="dg-block-soft"/>
-    <text x="739" y="281" style="font-size: 14px; font-weight: 700; fill: #080635">15</text>
+    <rect x="731" y="262" width="84" height="28" rx="2" class="dg-block-soft"/>
+    <text x="739" y="281" style="font-size: 14px; font-weight: 700; fill: #080635">10</text>
     <text x="731" y="308" class="dg-note" style="font-size: 11.5px">Own benchmark</text>
+    <rect x="818" y="262" width="40" height="28" rx="2" class="dg-block-soft"/>
+    <text x="826" y="281" style="font-size: 14px; font-weight: 700; fill: #080635">5</text>
+    <text x="858" y="324" text-anchor="end" class="dg-note" style="font-size: 11.5px">Governance</text>
   </g>
 </svg>
 
@@ -380,5 +383,5 @@ This is the point of the capstone: not the best prompt for a known case, but a f
 
 [click] And the podium. One team wins.
 
-[click] Right answers weigh 70 points. Efficiency only counts as far as the answers are right. The request asks about things the practice requests hardly touch, so only a factory that learned how the city's data works gets the numbers right. After the final each team tells the change that mattered most, one thing that did not work, and how well their own benchmark predicted their final score.
+[click] Right answers weigh 70 points. Efficiency only counts as far as the answers are right. Five points are for governance: a described and tested dbt project behind the answers. Not enough to win on. If this is your first time in a terminal, the capstone page has a step-by-step path. If you have built agents before, the challenge is to get the same answers with less model: dbt, duckdb and checkup are installed. The request asks about things the practice requests hardly touch, so only a factory that learned how the city's data works gets the numbers right. After the final each team tells the change that mattered most, one thing that did not work, and how well their own benchmark predicted their final score.
 -->

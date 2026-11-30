@@ -23,6 +23,12 @@ get from you. If the spec doesn't name a rule, implement won't apply it.
    as a skill, but every station can call it. See `agents/implement/agent.py`.
 6. **Reasoning** (`effort="low"`). Helps when a question has several traps at once. Costs tokens.
 
+**Challenge.** Intake reads the data on every run to find out which tables and columns exist, and
+writes each rule out again in the spec. Get it to a spec in two or three turns: it names
+definitions that already exist (a dbt model, a tested function) instead of describing them. A spec
+that names a definition is one implement cannot misread. Measure the turns and dollars per run in
+`factory bench report`, at the same score.
+
 **Cases to add** (`benchmark/cases/intake/`, copy `intake-03-buurten.yaml`)
 - **Same rule, new request.** For each rule in the videos, write a short request that needs it,
   about another street, neighbourhood or year. Expect `ready` and the words the spec must mention.

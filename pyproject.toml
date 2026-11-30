@@ -14,6 +14,10 @@ dependencies = [
     "arize-phoenix-otel>=0.17.3",
     "openinference-instrumentation-agno>=1.2.2",
     "openai>=2",
+    "dbt-duckdb>=1.9",  # dbt, checkup: deterministic tools the agents may call
+    "checkup>=0.4",
+    "checkup-dbt>=0.4",
+    "dbt-metricflow>=0.11",  # mf: metrics on a dbt semantic model
 ]
 
 [project.optional-dependencies]

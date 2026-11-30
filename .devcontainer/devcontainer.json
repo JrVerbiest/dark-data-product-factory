@@ -14,7 +14,8 @@
     }
   },
   // The opencode installer only adds itself to ~/.bashrc; this puts it on the PATH of every shell.
-  "remoteEnv": { "PATH": "${containerEnv:PATH}:/home/vscode/.opencode/bin" },
+  // The venv comes first, so `factory`, `dbt` and `checkup` work in every terminal.
+  "remoteEnv": { "PATH": "${containerWorkspaceFolder}/.venv/bin:${containerEnv:PATH}:/home/vscode/.opencode/bin" },
   "forwardPorts": [6006],
   "portsAttributes": { "6006": { "label": "Phoenix", "onAutoForward": "notify" } },
   // Python 3.15 and the dependencies, the warehouse, Phoenix and opencode.

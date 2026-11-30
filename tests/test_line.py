@@ -50,3 +50,12 @@ def test_line_reworks_until_the_shape_is_right(tmp_path, monkeypatch):
     right.write_text(json.dumps({"Q1": 1, "Q2": 3}))
     s = competition.score(sub, right, duration_s=60, cost_usd=0.0)
     assert s["points"]["correctness"] == 35.0 and s["points"]["efficiency"] == 7.5
+    assert s["points"]["governance"] == 0 and sum(competition.POINTS.values()) == 100
+
+    # a dbt manifest in the submission: one of two models described, one of two declared columns tested
+    (sub / "manifest.json").write_text(json.dumps({"nodes": {
+        "model.a": {"resource_type": "model", "unique_id": "model.a", "description": "x", "columns": {"c": {}, "d": {}}},
+        "model.b": {"resource_type": "model", "unique_id": "model.b", "description": "", "columns": {}},
+        "test.t": {"resource_type": "test", "attached_node": "model.a", "column_name": "c"}}}))
+    assert competition.governance(sub / "manifest.json")[0] == 0.5
+    assert competition.score(sub, right, duration_s=60, cost_usd=0.0)["points"]["governance"] == 1.2  # 5 x 0.5 x 0.5
