@@ -75,6 +75,21 @@ tests that, `pytest` tests it for every case, and the final counts your valid ne
 Good cases come from failures you saw in the traces, and from rules in the interviews. Start with a
 line case: it needs no other files.
 
+**Where to find them**
+- **The videos.** Watch each one with the data open. Every time someone says "we count it like
+  this", write it down: that is a rule. [interviews.md](interviews.md) lists the topics per video.
+  For each rule, write a question whose number changes when the rule is ignored.
+- **The practice requests.** Change one thing: another street, neighbourhood, parking, year or time
+  window. Same rule, new question: did the agent learn the rule, or the case?
+- **The traces.** A run that lost points shows a mistake. Turn it into a case so you notice when it
+  comes back.
+- **The data.** Odd rows (a gap, a code that looks wrong, a value that never changes) are often
+  what a rule in the videos is about.
+- **The final's style.** Residents ask in Dutch, in their own words, often with two rules in one
+  question. Write some cases like that.
+
+Each agent's README (`agents/<station>/README.md`) has ideas for cases for that station.
+
 **A line case** (10 minutes)
 1. Pick a rule, and a question it changes: another street, neighbourhood or parking than the
    practice requests.
