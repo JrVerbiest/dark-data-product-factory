@@ -5,7 +5,7 @@ agent-evaluation course:
     stage: line
     question: Hoeveel fietsers passeren er op een gewone werkdag in 2025 tussen 7 en 19 uur in de Gemeentestraat?
     answer: 970 per working day (how you got it, for the reader)
-    grading: {type: number, value: 970}          # or values: {Ladeuze: 1407, Sint-Maartensdal: 1416}
+    grading: {type: number, value: 970}          # or values: {Redingen: 2219, Sint-Maartensdal: 1416}
 
 The harness turns the question into a request with an Answers template and runs `factory line` on it.
 `tolerance` is relative here (default 0.005, as in the final), not absolute as in the course.

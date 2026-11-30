@@ -27,7 +27,7 @@ question: Hoeveel fietsers passeren er op een gewone werkdag in 2025 tussen 7 en
 answer: 970 per working day. The counter in the Gemeentestraat has many gaps.
 grading:
   type: number
-  value: 970              # or values: {Ladeuze: 1407, Sint-Maartensdal: 1416} for several numbers
+  value: 970              # or values: {Redingen: 2219, Sint-Maartensdal: 1416} for several numbers
 ```
 
 Only `type: number`: the factory grades numbers. `tolerance` is relative, 0.005 by default (as in
