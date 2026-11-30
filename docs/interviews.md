@@ -1,8 +1,7 @@
 # Stakeholder interviews
 
-Last week you interviewed four people who know how Leuven's data is counted. The recording of those
-interviews is handed out at the kick-off. The slides in it show the headlines below; what people
-say in between is where the detail is. None of it is written down anywhere in the data: the data
+Last week you interviewed four people who know how Leuven's data is counted. The videos are handed out at the kick-off. Each person tells
+one or two short stories; the slides only show their titles, and the detail is in what people say. None of it is written down anywhere in the data: the data
 shows *what* happened, not how the city counts it.
 
 Your agents don't watch videos. If you want your factory to know what was said, you have to put it
@@ -31,14 +30,14 @@ flowchart TD
     vol -.-|owns| t5(["traffic counts"])
 ```
 
-## The headlines
+## The stories
 
-| Who | On the slide |
-|---|---|
-| Bram Wouters, city data officer | Leuven is more than the centre · A working day is not a holiday · Rain is a millimetre · One number per question · Everyone who lives here is a resident · A neighbourhood is a statistical sector · Nobody lives in ZZZZ · The neighbourhood monitor starts at 500 · New sectors in 2025 · Our own crew is not a resident · Five reports can be one problem |
-| Ilse Maes, mobility (parking) | The feed runs on UTC · Full is not 100% · A stuck number is a dead feed |
-| Sara Janssens, housing (student rooms) | Statbel doesn't see our students · A studio is not a student room |
-| Koen De Smet, Telraam volunteer | The counter runs on UTC · Half an hour is no hour · Never correct twice · In the dark, a bike is just traffic · A day with a gap is no day |
+| Who | Stories | What they are about |
+|---|---|---|
+| Bram Wouters, city data officer | Kessel-Lo called · The neighbourhood that grew 300 percent · The sweeper who reported himself | Leuven is more than the centre · A working day is not a holiday · Rain is a millimetre · One number per question · Everyone who lives here is a resident · A neighbourhood is a statistical sector · Nobody lives in ZZZZ · The neighbourhood monitor starts at 500 · New sectors in 2025 · Our own crew is not a resident · Five reports can be one problem |
+| Ilse Maes, mobility (parking) | The sign said full | The feed runs on UTC · Full is not 100% · A stuck number is a dead feed |
+| Sara Janssens, housing (student rooms) | The street with too few people | Statbel doesn't see our students · A studio is not a student room |
+| Koen De Smet, Telraam volunteer | Marie's spreadsheet | The counter runs on UTC · Half an hour is no hour · Never correct twice · In the dark, a bike is just traffic · A day with a gap is no day |
 
 The people are invented. Telraam is real, and so are the Statbel, Telraam and weather
 figures; [data/README.md](../data/README.md) says which tables are synthetic.

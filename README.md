@@ -70,6 +70,6 @@ slides/               Kick-off slides (Slidev, Dataminded theme)
 ## Documentation
 
 - [docs/capstone-day.md](docs/capstone-day.md): Thursday afternoon to Friday 13:00, what the final scores, the rules (start here)
-- [docs/interviews.md](docs/interviews.md): who is who at the city, and the headlines of the interview recording
+- [docs/interviews.md](docs/interviews.md): who is who at the city, and what each interview is about
 - [agents/README.md](agents/README.md): how to improve an agent
 - [docs/benchmark.md](docs/benchmark.md): how grading works, how to write your own cases
