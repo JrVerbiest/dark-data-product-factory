@@ -10,7 +10,7 @@ One CSV file per table. Every agent gets a fresh copy in `data/` of its workspac
 | `telraam_segmenten`, `telraam_uren` | Hourly counts of bikes, cars, heavy vehicles and pedestrians from counters in residents' windows, 12 streets, 2024 and 2025 | **Real**: [Telraam](https://telraam.net) (CC BY 4.0); street names from OpenStreetMap (ODbL) |
 | `weer` | Daily rain and mean temperature in Leuven, 2024 and 2025 | **Real**: [Open-Meteo](https://open-meteo.com) (CC BY 4.0) |
 | `parkings`, `parking_capaciteit`, `parking_bezetting` | City parkings, their capacity over time, free places per hour in 2025 | Synthetic |
-| `koten` | Registered student rooms and studios per sector | Synthetic |
+| `koten` | Registered student rooms and studios per sector | Synthetic, placed like the rooms with a Vlaams kotlabel (Wonen in Vlaanderen, Modellicentie Gratis Hergebruik) |
 | `meldingen` | Reports to the city (litter, potholes, lighting...), 2024 and 2025 | Synthetic |
 
 The real tables are kept as published, Leuven rows only, converted to UTF-8; the Telraam times

@@ -1,10 +1,10 @@
 id: line-02-twee-buurten
 stage: line
 question: Hoeveel mensen woonden er op 1 januari 2024 in de buurten Redingen en Sint-Maartensdal?
-answer: Redingen 2219, Sint-Maartensdal 1416, counting everyone who lives there (Statbel alone gives 1051 and 1338).
+answer: Redingen 1484, Sint-Maartensdal 1392, counting everyone who lives there (Statbel alone gives 1051 and 1338).
 tags: [residents]
 grading:
   type: number
   values:
-    Redingen: 2219
-    Sint-Maartensdal: 1416
+    Redingen: 1484
+    Sint-Maartensdal: 1392
