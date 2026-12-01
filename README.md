@@ -44,23 +44,13 @@ documented dbt project.
 On a laptop instead of a Codespace: `uv sync --extra dev`, `source .venv/bin/activate`,
 `export LLM_API_KEY=...`, and `make phoenix` in a second terminal for the traces.
 
-## Where things are
-
-```
-data/raw/             The city's data, one CSV per table (data/README.md)
-agents/<station>/     The line: agent.py, instructions.md, README.md          ← yours
-agents/line.yaml      Which stations run, how many rework rounds              ← yours
-benchmark/cases/      Benchmark cases per station                             ← yours
-benchmark/products/   Practice requests with their right answers
-factory/              The line, the runner, the scoring, the CLI
-```
-
 ## Read more
 
 - [docs/capstone-day.md](docs/capstone-day.md): the two days, the score, the rules
 - [agents/README.md](agents/README.md): how to improve an agent
 - [docs/benchmark.md](docs/benchmark.md): how grading works, how to write a case
 - [docs/interviews.md](docs/interviews.md): who is who at the city
+- [data/README.md](data/README.md): the tables, and which are real
 
 Instructors: the final request, its answers and the organiser guide are in the private
 [oracle repository](https://github.com/datamindedacademy/dark-data-product-factory-oracle).
