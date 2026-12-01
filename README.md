@@ -22,7 +22,7 @@ The line already works, but it scores about 25 out of 100 on that question: it d
 the city counts. You find that out from interviews with the city's people and from the data, and
 you teach it to the agents: instructions, skills, tools.
 
-On Friday every team's factory answers a request nobody has seen. The score is mostly the right
+At the end of the capstone every team's factory answers a request nobody has seen. The score is mostly the right
 answers, with some points for cost and speed, your own benchmark cases and a documented dbt project.
 
 ## Get started

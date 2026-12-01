@@ -1,6 +1,6 @@
 # Capstone
 
-**The goal.** By Friday 13:00 your team owns a dark factory: a line of agents that turns a request
+**The goal.** By the end of the capstone your team owns a dark factory: a line of agents that turns a request
 into correct answers, with nobody in the loop. Then the organisers open a request nobody has seen,
 every team's factory answers it in the same CI pipeline, and an automated benchmark picks the winner.
 
@@ -15,7 +15,7 @@ deliberately plain baseline agent, and the repository has a benchmark with cases
 3. **Context.** Change one thing: the instructions, a skill, a tool, an MCP server.
 4. **Repeat.** Run the benchmark again. Better: keep the change. Worse: undo it.
 
-On **Thursday afternoon** the whole team takes one agent through that loop. On **Friday** you take
+**First** the whole team takes one agent through that loop. **After that** you take
 the same loop to as many other agents as you want, or add a station of your own. Which agent comes
 next is a judgement call. [agents/README.md](../agents/README.md) has the commands.
 
@@ -49,7 +49,7 @@ copy. In VS Code, **Terminal > Run Task** runs the commands for you (the tasks s
 8. **Next steps**, when the instructions get long: each agent's README lists them, cheapest first.
 9. **Hand in**, before the freeze. In the *Source Control* panel on the left: type a message, press
    *Commit*, then *Sync Changes*. On GitHub, open your fork, press *Contribute > Open pull
-   request*, and give it your team name in capitals as the title. Do this once early on Friday, so
+   request*, and give it your team name in capitals as the title. Do this once well before the freeze, so
    you know it works. Later commits you sync are added to the same pull request.
 
 Stuck on a command or an error? Ask opencode, or a facilitator. Don't lose an hour to tooling.
@@ -111,12 +111,12 @@ Ties: lower cost, then shorter duration.
 
 | When | Block | You do |
 |---|---|---|
-| Thursday afternoon | **Kick-off** | Fork and open a Codespace. Demo of the line. You get the link to the four interview videos ([interviews.md](interviews.md) has who is who). |
-| Thursday afternoon | **One agent, the whole loop** | Pick the agent with the most points to win. Benchmark, traces, context, repeat. |
-| Friday | **More agents** | The same loop on other agents, or a new station. Now and then, run the whole line on a practice request and score it. |
-| Friday | **Freeze** | Open a pull request from your fork to the organisers' repository. Title: your team name in capitals. Its head commit is what runs. |
-| Friday | **Final** (45') | The organisers open the request and start the pipeline for every team. You prepare a three-minute story. |
-| Friday, before 13:00 | **Results and retro** | Leaderboard. Per team: the change that mattered most, and one thing that did not work. |
+| Start | **Kick-off** | Fork and open a Codespace. Demo of the line. You get the link to the four interview videos ([interviews.md](interviews.md) has who is who). |
+| First half | **One agent, the whole loop** | Pick the agent with the most points to win. Benchmark, traces, context, repeat. |
+| Second half | **More agents** | The same loop on other agents, or a new station. Now and then, run the whole line on a practice request and score it. |
+| End | **Freeze** | Open a pull request from your fork to the organisers' repository. Title: your team name in capitals. Its head commit is what runs. |
+| End | **Final** (45') | The organisers open the request and start the pipeline for every team. You prepare a three-minute story. |
+| End | **Results and retro** | Leaderboard. Per team: the change that mattered most, and one thing that did not work. |
 
 ### Notes
 
@@ -151,7 +151,7 @@ efficiency and governance (90 points); the benchmark points come on top in the f
 
 - **Your factory, the organisers' pipeline.** You may change anything under `agents/` and add cases
   under `benchmark/cases/`. Python packages are fixed (`pyproject.toml`; dbt, duckdb and checkup are in):
-  if you need another one, ask on Thursday and it is added for everyone.
+  if you need another one, ask at the kick-off and it is added for everyone.
 - **Improve at least one agent**, with a measured gain on its benchmark. A line of untouched
   baselines does not qualify for the podium.
 - **No right answers in the agents' context.** No copies of `benchmark/products/*/answers.json` or

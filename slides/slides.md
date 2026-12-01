@@ -225,13 +225,13 @@ clicks: 4
   <!-- two half days, the night in between -->
   <path d="M0 70 H404" class="dg-line"/>
   <path d="M432 70 H860" class="dg-line"/>
-  <text x="0" y="46" class="dg-cap">THURSDAY AFTERNOON · ONE AGENT</text>
-  <text x="432" y="46" class="dg-cap">FRIDAY · MORE AGENTS</text>
+  <text x="0" y="46" class="dg-cap">FIRST · ONE AGENT</text>
+  <text x="432" y="46" class="dg-cap">THEN · MORE AGENTS</text>
   <circle cx="0" cy="70" r="5" style="fill: #080635"/>
   <circle cx="432" cy="70" r="5" style="fill: #080635"/>
   <circle cx="852" cy="70" r="7" :style="{ fill: $clicks >= 4 ? '#543edc' : '#b4b2c6', transition: 'fill 0.3s' }"/>
-  <text x="860" y="46" text-anchor="end" :style="{ fontSize: '15px', fontWeight: 700, fill: $clicks >= 4 ? '#543edc' : '#8a88a3', transition: 'fill 0.3s' }">final, done by 13:00</text>
-  <!-- Thursday: the loop on one agent -->
+  <text x="860" y="46" text-anchor="end" :style="{ fontSize: '15px', fontWeight: 700, fill: $clicks >= 4 ? '#543edc' : '#8a88a3', transition: 'fill 0.3s' }">final, at the end</text>
+  <!-- First: the loop on one agent -->
   <g v-for="(b, i) in [['Benchmark', 'Write cases,', 'score the agent.'], ['Traces', 'See where it loses', 'points, and why.'], ['Context', 'Change one thing:', 'prompt, skill, tool.']]" :key="b[0]" v-click="i + 1">
     <g class="dg-node">
       <rect :x="i * 140" y="108" width="124" height="116" rx="3"/>
@@ -246,7 +246,7 @@ clicks: 4
     <path d="M344 224 C 344 284, 64 284, 64 230" class="dg-line-soft" marker-end="url(#arr-03s)"/>
     <text x="204" y="300" text-anchor="middle" class="dg-cap">AND AGAIN</text>
   </g>
-  <!-- Friday: the same loop, agent by agent -->
+  <!-- Then: the same loop, agent by agent -->
   <g v-click="4">
     <g class="dg-node">
       <rect x="436" y="108" width="424" height="116" rx="3"/>
@@ -259,15 +259,15 @@ clicks: 4
 </svg>
 
 <!--
-The capstone runs from Thursday afternoon to Friday, 13:00. Fork the repository: your team owns the whole line, and every station already works. On Thursday the whole team takes one agent, the one where the most points are, and goes through the full loop. Hand out the interview recording now: it holds the company know-how no agent can find in the data.
+Fork the repository: your team owns the whole line, and every station already works. First the whole team takes one agent, the one where the most points are, and goes through the full loop. Hand out the interview recording now: it holds the company know-how no agent can find in the data.
 
 [click] Write a few benchmark cases for that agent and score it as it is. Without a score you can't tell whether a change helped.
 
 [click] Read the traces of the cases that lost points: what went wrong, and why?
 
-[click] Change one thing in its context: the prompt, a skill with the city's rules, a tool or an MCP server. Run the benchmark again. Better: keep the change. Worse: undo it. Then the next round, until Thursday ends.
+[click] Change one thing in its context: the prompt, a skill with the city's rules, a tool or an MCP server. Run the benchmark again. Better: keep the change. Worse: undo it. Then the next round, until the first half ends.
 
-[click] On Friday, take the same loop to as many other agents of the line as you want. Pick by where the points are lost, or add an agent of your own. Then freeze your fork; the final runs and everything is done by 13:00.
+[click] After that, take the same loop to as many other agents of the line as you want. Pick by where the points are lost, or add an agent of your own. Then freeze your fork; the final runs at the end of the capstone.
 -->
 
 ---
@@ -289,7 +289,7 @@ clicks: 4
     <text x="12" y="146" style="font-size: 38px; font-weight: 700">?</text>
   </g>
   <ph-lock-simple-bold x="104" y="88" width="16" height="16" style="color: #b3a7f2" />
-  <text x="66" y="190" text-anchor="middle" class="dg-note" style="font-size: 12px">sealed until Friday</text>
+  <text x="66" y="190" text-anchor="middle" class="dg-note" style="font-size: 12px">sealed until the final</text>
   <!-- the race -->
   <g v-click="1">
     <text x="164" y="36" class="dg-cap">SAME PIPELINE · ONE RUN · 45 MINUTES</text>
@@ -375,7 +375,7 @@ clicks: 4
 </style>
 
 <!--
-This is the point of the capstone: not the best prompt for a known case, but a factory that generalises. On Friday the organisers open a request nobody has seen.
+This is the point of the capstone: not the best prompt for a known case, but a factory that generalises. At the end of the capstone the organisers open a request nobody has seen.
 
 [click] Then the race. Every team's factory answers it in the same CI pipeline, one the team cannot change. One run, 45 minutes, unattended, no reruns for bad luck. You watch.
 
