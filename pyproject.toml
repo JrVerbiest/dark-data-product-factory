@@ -17,7 +17,7 @@ dependencies = [
     "dbt-duckdb>=1.9",  # dbt, checkup: deterministic tools the agents may call
     "checkup>=0.4",
     "checkup-dbt>=0.4",
-    "dbt-metricflow>=0.11",  # mf: metrics on a dbt semantic model
+    "dbt-metricflow>=0.11",  # mf: optional, metrics on a dbt semantic model
 ]
 
 [project.optional-dependencies]

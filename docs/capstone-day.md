@@ -62,8 +62,6 @@ challenge: **the same right answers, with as little of the work as possible done
 
 - **Definitions in dbt.** The city's rules as tested models in a dbt project you commit under
   `agents/`. An agent that selects from a model does not rewrite the rule, and cannot get it wrong.
-- **Metrics instead of SQL.** With a semantic model on those dbt models, an answer is a metric, a
-  grouping and a filter: `mf query`, not a query the model writes.
 - **Checks without a model.** `dbt build` runs the tests. `checkup run` measures the project
   (descriptions, test coverage). A reviewer that reads their output needs few turns, or none.
 - **One query instead of ten turns.** A tool that returns what the agent would otherwise explore
@@ -71,8 +69,9 @@ challenge: **the same right answers, with as little of the work as possible done
 - **A station is code.** The runner only needs `.arun(TASK)`. How much of a station still calls the
   model is up to you.
 
-`dbt` (with `dbt-duckdb`), MetricFlow (`mf`), `duckdb` and `checkup` (with `checkup-dbt`) are
-installed, in the final too. Nothing is set up for you: where the project lives, how it gets into the workspace and which
+`dbt` (with `dbt-duckdb`), `duckdb` and `checkup` (with `checkup-dbt`) are
+installed, in the final too. A suggestion: MetricFlow (`mf`) is installed as well, for metrics on a
+semantic model. It earns no points by itself. Nothing is set up for you: where the project lives, how it gets into the workspace and which
 station runs it are yours to design. Measure it like any other change: score, dollars and turns in
 `factory bench report`. The cost scale runs from zero points at $0.21 a run to full marks at $0.01,
 well under what the baseline line costs.
@@ -160,7 +159,7 @@ efficiency and governance (90 points); the benchmark points come on top in the f
 ## Rules
 
 - **Your factory, the organisers' pipeline.** You may change anything under `agents/` and add cases
-  under `benchmark/cases/`. Python packages are fixed (`pyproject.toml`; dbt, MetricFlow, duckdb and checkup are in):
+  under `benchmark/cases/`. Python packages are fixed (`pyproject.toml`; dbt, duckdb and checkup are in):
   if you need another one, ask on Thursday and it is added for everyone.
 - **Improve at least one agent**, with a measured gain on its benchmark. A line of untouched
   baselines does not qualify for the podium.
