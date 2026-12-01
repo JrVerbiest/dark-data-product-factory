@@ -135,6 +135,40 @@ def bench_report(station: str | None, stage: str | None) -> None:
     console.print(t)
 
 
+@bench.command("compare")
+@click.argument("station", type=click.Choice(STATIONS))
+@click.option("--before", default=None, help="Label of the older run (default: the run before the latest)")
+@click.option("--after", default=None, help="Label of the newer run (default: the latest)")
+def bench_compare(station: str, before: str | None, after: str | None) -> None:
+    """Compare two benchmark runs of a station, case by case: did it change by more than the noise?"""
+    from benchmark.harness import case_change, load_results
+
+    runs = sorted((r for r in load_results() if r["stage"] == station and r["label"] != "oracle"),
+                  key=lambda r: r["finished_at"])
+
+    def pick(label: str | None, default: int) -> dict:
+        found = [r for r in runs if r["label"] == label] if label else runs[: len(runs) + default + 1]
+        if not found:
+            raise SystemExit(f"no run to compare for {station}" + (f" with label {label}" if label else "")
+                             + ": run factory bench run twice, with a --label each")
+        return found[-1]
+
+    a, b = pick(after, -1), pick(before, -2)
+    t = Table("case", f"{b['label']} ({b['finished_at'][5:16]})", f"{a['label']} ({a['finished_at'][5:16]})", "")
+    for cid in sorted(set(b["cases"]) | set(a["cases"])):
+        cb, ca = b["cases"].get(cid), a["cases"].get(cid)
+        cell = lambda c: f"{c['mean']:.2f} ± {c['stdev']:.2f} ({len(c['runs'])}x)" if c else "-"  # noqa: E731
+        t.add_row(cid, cell(cb), cell(ca), case_change(cb, ca))
+    console.print(t)
+    if both := sorted(set(b["cases"]) & set(a["cases"])):
+        mean = lambda r: sum(r["cases"][c]["mean"] for c in both) / len(both)  # noqa: E731
+        console.print(f"{'score':>10}: {mean(b):.3f} -> [bold]{mean(a):.3f}[/bold] (the {len(both)} cases both runs have)")
+    for name, key, fmt in [("$/run", "mean_cost_usd", ".3f"), ("turns/run", "mean_turns", "")]:
+        console.print(f"{name:>10}: {b[key]:{fmt}} -> [bold]{a[key]:{fmt}}[/bold]")
+    console.print("[dim]better/worse: more than the spread of the repeats. With a question mark it can be luck: "
+                  "run both again with --repeats 3 or more.[/dim]")
+
+
 @bench.command("check")
 @click.argument("case_files", nargs=-1, required=True, type=click.Path(exists=True, path_type=Path))
 def bench_check(case_files: tuple[Path, ...]) -> None:

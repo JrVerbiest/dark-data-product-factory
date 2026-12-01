@@ -59,3 +59,16 @@ def test_line_reworks_until_the_shape_is_right(tmp_path, monkeypatch):
         "test.t": {"resource_type": "test", "attached_node": "model.a", "column_name": "c"}}}))
     assert competition.governance(sub / "manifest.json")[0] == 0.5
     assert competition.score(sub, right, duration_s=60, cost_usd=0.0)["points"]["governance"] == 1.2  # 5 x 0.5 x 0.5
+
+
+def test_case_change_needs_more_than_the_noise():
+    from benchmark.harness import case_change
+
+    c = lambda mean, stdev, n: {"mean": mean, "stdev": stdev, "runs": ["r"] * n}  # noqa: E731
+    assert case_change(c(0.2, 0.05, 3), c(0.9, 0.05, 3)) == "better"
+    assert case_change(c(0.9, 0.05, 3), c(0.2, 0.05, 3)) == "worse"
+    assert case_change(c(0.5, 0.3, 3), c(0.7, 0.3, 3)) == "better?"
+    assert case_change(c(0.0, 0.0, 1), c(1.0, 0.0, 1)) == "better?"
+    assert case_change(c(0.5, 0.1, 3), c(0.5, 0.2, 3)) == ""
+    assert case_change(None, c(1.0, 0.0, 3)) == ""
+

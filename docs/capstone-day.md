@@ -39,7 +39,7 @@ start with `Factory:`).
    count it like this", write the rule down in a sentence of your own.
 4. **Give the agent the rules.** Open `agents/intake/instructions.md` and add your sentences at the
    bottom. It is a plain text file: no code.
-5. **Score again**: `factory bench run intake --repeats 3 --label rules`, then `factory bench report`.
+5. **Score again**: `factory bench run intake --repeats 3 --label rules`, then `factory bench compare intake`.
    Higher: keep it. Lower: read the trace of a case that lost points in Phoenix (the *Ports* tab,
    port 6006) and change the sentence.
 6. **Write a case.** Copy `benchmark/cases/line/line-01-gemeentestraat.yaml`, change the id, the

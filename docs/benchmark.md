@@ -4,6 +4,7 @@
 factory bench run <station> [--case <id>] [--repeats 3] [--agent agents/<x>] [--label v2]
 factory bench run <station> --oracle      # grade the right answers: always 1.0
 factory bench report [<station>]          # every recorded run, best first
+factory bench compare <station>           # the last two runs, case by case: more than noise?
 factory bench check benchmark/cases/<station>/<case>.yaml   # is my case valid?
 ```
 

@@ -12,8 +12,9 @@ Start with one agent, the one that loses the most points, and change it where it
 2. **Traces.** Open the runs that lost points in Phoenix (http://localhost:6006), or read
    `runs/bench-…/<case>-r<n>/trace.jsonl`, until you know what went wrong.
 3. **Context.** Change one thing: the instructions, a skill, a tool, an MCP server.
-4. **Repeat.** Run the benchmark again with a new label (`--label rules`) and compare the two in
-   `factory bench report implement`. Commit the change if the score went up. If it didn't, throw
+4. **Repeat.** Run the benchmark again with a new label (`--label rules`), then
+   `factory bench compare implement` puts the last two runs side by side and says, case by case,
+   whether the difference is more than noise. Commit the change if the score went up. If it didn't, throw
    it away: *Discard Changes* in the Source Control panel, or `git restore agents/implement`.
 
 When the agent stops improving, take the next one.

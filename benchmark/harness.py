@@ -114,3 +114,18 @@ def load_results() -> list[dict[str, Any]]:
         except json.JSONDecodeError:
             continue
     return out
+
+
+def case_change(before: dict | None, after: dict | None) -> str:
+    """How one case moved between two benchmark runs: better, worse, better?, worse? or "".
+
+    A question mark means it can be luck: one of the runs had a single repeat, or the two means
+    are closer than the spread of the repeats.
+    """
+    if not before or not after or before["mean"] == after["mean"]:
+        return ""
+    word = "better" if after["mean"] > before["mean"] else "worse"
+    # ponytail: the spread is the two standard deviations added up; a real test needs more repeats than teams run
+    clear = (min(len(before["runs"]), len(after["runs"])) >= 2
+             and abs(after["mean"] - before["mean"]) > before["stdev"] + after["stdev"])
+    return word if clear else word + "?"
