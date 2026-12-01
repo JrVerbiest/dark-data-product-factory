@@ -5,7 +5,7 @@ rounds it allows. The final runs this folder from your fork.
 
 ## How to work
 
-Start with **one agent**, the one where the most points are. Work in a copy so you can compare:
+Start with one agent, the one that loses the most points, and work in a copy so you can compare:
 
 ```bash
 cp -r agents/implement agents/implement-ourteam
@@ -17,7 +17,7 @@ cp -r agents/implement agents/implement-ourteam
    `runs/bench-…/<case>-r<n>/trace.jsonl`. What went wrong?
 3. **Context.** Change one thing: the instructions, a skill, a tool, an MCP server.
 4. **Repeat.** Run the benchmark again (`--label v2`) and compare with `factory bench report`.
-   Better: keep it. Worse: undo it.
+   Keep the change if the score went up, and undo it if it didn't.
 
 When the agent stops improving, copy it back and take the next one:
 

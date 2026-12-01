@@ -1,33 +1,36 @@
 # Capstone
 
-**The goal.** By the end of the capstone your team owns a dark factory: a line of agents that turns a request
-into correct answers, with nobody in the loop. Then the organisers open a request nobody has seen,
-every team's factory answers it in the same CI pipeline, and an automated benchmark picks the winner.
+When the capstone ends, the organisers open a request nobody has seen and run every team's
+factory on it in the same CI pipeline. Nobody can help their agents at that point, and the
+leaderboard comes out of an automated benchmark.
 
-You don't start from zero. Each station of the line (intake, implement, review) has a working,
-deliberately plain baseline agent, and the repository has a benchmark with cases for each. Teams of
-2 to 4. Each team forks the repository and owns `agents/` and `benchmark/cases/` in its fork.
+You don't start from zero. Intake, implement and review each have a baseline agent that works and
+is plain on purpose, and there's a benchmark with cases for all of them. Teams are 2 to 4 people.
+Each team forks the repository and owns `agents/` and `benchmark/cases/` in its fork.
 
-**How you work: one agent, the whole loop, then the next.**
+## How you work
 
-1. **Benchmark.** Write a few cases for the agent and score it as it is.
-2. **Traces.** Read the traces of the cases that lost points: what went wrong?
-3. **Context.** Change one thing: the instructions, a skill, a tool, an MCP server.
-4. **Repeat.** Run the benchmark again. Better: keep the change. Worse: undo it.
+Take one agent through this loop before you touch the next:
 
-**First** the whole team takes one agent through that loop. **After that** you take
-the same loop to as many other agents as you want, or add a station of your own. Which agent comes
-next is a judgement call. [agents/README.md](../agents/README.md) has the commands.
+1. Write a few benchmark cases for the agent and score it as it is.
+2. Read the traces of the cases that lost points until you know what went wrong.
+3. Change one thing in its context: the instructions, a skill, a tool or an MCP server.
+4. Run the benchmark again. Keep the change if the score went up, and undo it if it didn't.
+
+The whole team starts on the same agent, so that everyone has been round the loop once. After that
+you split up over the other agents, or add a station of your own; which one comes next is your
+call. The commands are in [agents/README.md](../agents/README.md).
 
 ## Two ways through
 
-The loop is the same for everyone. How far you take it depends on what you have done before. A
-mixed team does both at once: one half writes rules and cases, the other half builds tools on them.
+How far you take the loop depends on what you've done before. A mixed team can do both at once,
+with one half writing rules and cases while the other builds tools on top of them.
 
 ### First time with a terminal
 
-You can get a long way by editing text files. Every step below is a file to edit or a command to
-copy. In VS Code, **Terminal > Run Task** runs the commands for you (the tasks start with `Factory:`).
+You can get a long way by editing text files. Each step below is a file to edit or a command to
+copy, and in VS Code **Terminal > Run Task** will run the commands for you (look for the tasks that
+start with `Factory:`).
 
 1. **Open a Codespace** on your fork (the green *Code* button, tab *Codespaces*) and wait for
    `Setup done.` in the terminal.
@@ -56,25 +59,27 @@ Stuck on a command or an error? Ask opencode, or a facilitator. Don't lose an ho
 
 ### Built agents before
 
-The baseline pays the model to find everything out again on every run: how the CSV files are
-built, how the city counts, whether the answers hold. Every one of those is a token cost. Your
-challenge: **the same right answers, with as little of the work as possible done by the model.**
+On every run the baseline pays the model to find out the same things again: how the CSV files are
+built, how the city counts, whether the answers hold. Your challenge is to get the same right
+answers while the model does as little of that work as possible.
 
-- **Definitions in dbt.** The city's rules as tested models in a dbt project you commit under
-  `agents/`. An agent that selects from a model does not rewrite the rule, and cannot get it wrong.
-- **Checks without a model.** `dbt build` runs the tests. `checkup run` measures the project
-  (descriptions, test coverage). A reviewer that reads their output needs few turns, or none.
-- **One query instead of ten turns.** A tool that returns what the agent would otherwise explore
-  for: the tables, the columns, the definitions that exist.
-- **A station is code.** The runner only needs `.arun(TASK)`. How much of a station still calls the
-  model is up to you.
+Some places to look:
+
+- Put the city's rules in tested dbt models, in a project you commit under `agents/`. An agent
+  that selects from a model doesn't rewrite the rule, so it can't get it wrong.
+- `dbt build` runs the tests and `checkup run` measures descriptions and test coverage. A reviewer
+  that reads their output needs few turns, maybe none.
+- A lot of turns go to exploring. One tool that returns the tables, the columns and the
+  definitions that exist replaces them.
+- The runner only needs `.arun(TASK)`, so a station can be plain code. How much of it still calls
+  the model is up to you.
 
 `dbt` (with `dbt-duckdb`), `duckdb` and `checkup` (with `checkup-dbt`) are installed, in the final
-too. MetricFlow (`mf`) is installed as well, as a suggestion: it earns no points by itself. Nothing
-is set up for you: where the project lives, how it gets into the workspace and which station runs
-it are yours to design. Measure it like any other change: score, dollars and turns in
-`factory bench report`. Cost scores zero at $0.21 a run and full marks at $0.01. The baseline line
-costs about $0.04.
+too. So is MetricFlow (`mf`), if you want to try metrics on a semantic model, though it earns no
+points by itself. Nothing is set up for you. Where the project lives, how it gets into the
+workspace and which station runs it are yours to design, and you measure it like any other change:
+score, dollars and turns in `factory bench report`. Cost scores zero at $0.21 a run and full marks
+at $0.01; the baseline line costs about $0.04.
 
 ## What the final scores
 
@@ -89,10 +94,10 @@ costs about $0.04.
 4. **Is what it delivers governed?** (5 points) If your line leaves a dbt project behind in
    `output/dbt/`, are its models described and its columns tested?
 
-Two things earn no points of their own but decide the first 70. Nobody answers questions during the
-final, so a factory that stops on an ambiguous request scores nothing. And the final asks about
-things the practice requests hardly touch: teach your factory how the city's data works, not what
-three known requests look like.
+Two more things earn no points of their own and still decide the first 70. Nobody answers
+questions during the final, so a factory that stops on an ambiguous request scores nothing. The
+final also asks about things the practice requests hardly touch, which means a factory that has
+memorised three known requests won't get far; it has to know how the city's data works.
 
 ### The formula
 
@@ -111,7 +116,7 @@ Ties: lower cost, then shorter duration.
 
 | When | Block | You do |
 |---|---|---|
-| Start | **Kick-off** | Fork and open a Codespace. Demo of the line. You get the link to the four interview videos ([interviews.md](interviews.md) has who is who). |
+| Start | **Kick-off** | Fork and open a Codespace. Demo of the line. You get the link to the six interview videos ([interviews.md](interviews.md) has who is who). |
 | First half | **One agent, the whole loop** | Pick the agent with the most points to win. Benchmark, traces, context, repeat. |
 | Second half | **More agents** | The same loop on other agents, or a new station. Now and then, run the whole line on a practice request and score it. |
 | End | **Freeze** | Open a pull request from your fork to the organisers' repository. Title: your team name in capitals. Its head commit is what runs. |
@@ -120,19 +125,19 @@ Ties: lower cost, then shorter duration.
 
 ### Notes
 
-**Traces.** Every run writes `trace.jsonl` and `summary.json` under `runs/`. With Phoenix running
-(automatic in a Codespace) every run is also a trace at http://localhost:6006.
+**Traces.** Every run writes `trace.jsonl` and `summary.json` under `runs/`. With Phoenix running,
+which is automatic in a Codespace, every run is also a trace at http://localhost:6006.
 
-**Context.** A skill or a tool that doesn't move the score, the cost or the turns is context you
-pay for on every run.
+**Context.** A skill or a tool that doesn't change the score, the cost or the turns is still in
+the prompt, and you pay for it on every run.
 
 **One set of definitions.** The data shows what happened; how the city *counts* it is in the
 [interviews](interviews.md). Write those rules down once, in a place every station reads.
 
-**Practice runs.** `factory line` on a practice request is the final in small: the same line and the
-same scoring, with public right answers. It takes a few minutes and a few cents a run, and it is the
-number to trust: station benchmarks grade one agent on clean inputs. `factory score` shows correctness,
-efficiency and governance (90 points); the benchmark points come on top in the final.
+**Practice runs.** `factory line` on a practice request is the final in small, with the same line
+and the same scoring but public answers. A run takes about two minutes and a few cents. Trust this
+number over the station benchmarks, which grade one agent on clean inputs. `factory score` shows
+correctness, efficiency and governance (90 points); the benchmark points are added in the final.
 
 ## The final
 
@@ -150,13 +155,13 @@ efficiency and governance (90 points); the benchmark points come on top in the f
 ## Rules
 
 - **Your factory, the organisers' pipeline.** You may change anything under `agents/` and add cases
-  under `benchmark/cases/`. Python packages are fixed (`pyproject.toml`; dbt, duckdb and checkup are in):
-  if you need another one, ask at the kick-off and it is added for everyone.
+  under `benchmark/cases/`. Python packages are fixed in `pyproject.toml`, which has dbt, duckdb and
+  checkup. If you need another one, ask at the kick-off and everyone gets it.
 - **Improve at least one agent**, with a measured gain on its benchmark. A line of untouched
-  baselines does not qualify for the podium.
-- **No right answers in the agents' context.** No copies of `benchmark/products/*/answers.json` or
-  numbers from them in instructions, skills or tools. Knowledge about
-  the city's data is fine, and is exactly what a good skill holds.
+  baselines doesn't qualify for the podium.
+- **No right answers in the agents' context.** That means no copies of
+  `benchmark/products/*/answers.json`, and no numbers from them in instructions, skills or tools.
+  Knowledge about the city's data is fine; a good skill is made of it.
 - **No human in the loop.** The agents may not fetch anything somebody wrote after the request was
   opened. Facilitators read the diff of the winning teams.
-- **Measure before you claim.** One run proves nothing. Agents are noisy: repeat, and look at the spread.
+- **Measure before you claim.** Agents are noisy, so one run proves nothing. Repeat, and look at the spread.

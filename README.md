@@ -7,50 +7,55 @@ Capstone project of the AI engineering bootcamp.
 
 ## The goal
 
-A resident of the Brusselsestraat writes to the city: *"My neighbour says it is mostly cars that
-pass here. I think not. And does nobody cycle when it rains?"* The city has the counts to settle it.
+Someone who lives in the Brusselsestraat in Leuven has a neighbour who says it's mostly cars that
+pass their door, and that nobody cycles when it rains. She doesn't believe it, so she asks the
+city. There's a traffic counter in a window on her street, which means the city can settle the
+argument with data.
 
-Your team builds a **dark factory** that answers questions like this from the city's data: a line
-of AI agents, with nobody in the loop.
+Your team builds the thing that answers her: a **dark factory**, a line of AI agents that turns a
+resident's question into numbers while nobody watches.
 
 ![The line: a request goes through intake, implement and review, with a rework loop from review back to implement](docs/line.svg)
 
-If intake finds that a request can't be answered, the line stops and sends questions back.
+Intake reads the request and writes a spec, implement computes the answers, and review sends them
+back when they look wrong. If intake decides a request can't be answered, the line stops there and
+returns its questions.
 
-The line already works, but it scores about 25 out of 100 on that question: it does not know how
-the city counts. You find that out from interviews with the city's people and from the data, and
-you teach it to the agents: instructions, skills, tools.
+All of this already runs. It also scores about 25 out of 100 on the question above, because the
+agents don't know how the city counts: which hours of a counter are valid, what a working day is,
+when a day counts as rainy. Those rules are in the heads of the city's people, who you'll hear in
+six short interview videos. Your job is to get them into the agents.
 
-At the end of the capstone every team's factory answers a request nobody has seen. The score is
-mostly the right answers, with some points for cost and speed, your own benchmark cases and a
+When the capstone ends, every team's factory gets a request nobody has seen. Right answers are 70
+of the 100 points; the rest is for cost and speed, for your own benchmark cases and for a
 documented dbt project.
 
 ## Get started
 
-1. **Fork** this repository, one fork per team.
-2. **Open a Codespace** on the fork (the green *Code* button, tab *Codespaces*). It asks for an
-   OpenRouter key (`LLM_API_KEY`) and installs everything. Wait for `Setup done.` in the terminal.
-3. **Score the baseline:**
+1. Fork this repository, one fork per team.
+2. Open a Codespace on your fork (the green *Code* button, tab *Codespaces*). It asks for an
+   OpenRouter key, `LLM_API_KEY`, and installs everything. Wait until the terminal says `Setup done.`
+3. See what the baseline scores before you change anything:
 
    ```bash
-   factory bench run intake --repeat 3                        # the score of one station
-   factory line --issue benchmark/products/fietsers/issue.md  # the whole line on a practice request
-   factory score runs/<the line run>                          # its score, the way the final scores it
+   factory bench run intake --repeat 3                        # one station, on its benchmark cases
+   factory line --issue benchmark/products/fietsers/issue.md  # the whole line, on the question above
+   factory score runs/<the line run>                          # scored the way the final scores it
    ```
 
-4. **Follow [docs/capstone-day.md](docs/capstone-day.md).** It has a step-by-step path if this is
-   your first time with a terminal, and a challenge if you have built agents before.
+4. Carry on in [docs/capstone-day.md](docs/capstone-day.md). If you've never used a terminal it
+   walks you through nine steps; if you've built agents before it sets you a harder problem.
 
-On a laptop instead of a Codespace: `uv sync --extra dev`, `source .venv/bin/activate`,
-`export LLM_API_KEY=...`, and `make phoenix` in a second terminal for the traces.
+Working on a laptop? Run `uv sync --extra dev` and `source .venv/bin/activate`, set `LLM_API_KEY`,
+and start `make phoenix` in a second terminal to see the traces.
 
 ## Read more
 
-- [docs/capstone-day.md](docs/capstone-day.md): the two days, the score, the rules
-- [agents/README.md](agents/README.md): how to improve an agent
-- [docs/benchmark.md](docs/benchmark.md): how grading works, how to write a case
-- [docs/interviews.md](docs/interviews.md): who is who at the city
-- [data/README.md](data/README.md): the tables, and which are real
+- [docs/capstone-day.md](docs/capstone-day.md) has the schedule, the scoring and the rules.
+- [agents/README.md](agents/README.md) explains what an agent is made of and how to improve one.
+- [docs/benchmark.md](docs/benchmark.md) covers grading, and how to write a case of your own.
+- [docs/interviews.md](docs/interviews.md) tells you who is who at the city.
+- [data/README.md](data/README.md) lists the tables and says which are real.
 
 Instructors: the final request, its answers and the organiser guide are in the private
 [oracle repository](https://github.com/datamindedacademy/dark-data-product-factory-oracle).
