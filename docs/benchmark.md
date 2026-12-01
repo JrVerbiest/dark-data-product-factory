@@ -7,7 +7,8 @@ factory bench report [--stage <station>]  # every recorded run, best first
 factory bench check benchmark/cases/<station>/<case>.yaml   # is my case valid?
 ```
 
-`<station>` is `intake`, `implement`, `review`, or `line`: a question through the whole line.
+`<station>` is `intake`, `implement` or `review`. Use `line` in its place to send a question through
+all the stations; it isn't an agent of its own.
 
 Each run creates `runs/bench-<time>-<station>-<label>/<case>-r<n>/` with the workspace, the task,
 the trace and `summary.json` with every grade. With Phoenix running, every run is also a trace at
