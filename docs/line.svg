@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="-20 30 900 244" font-family="'DM Sans', Arial, sans-serif">
+  <!-- The line diagram of slides/slides.md ("Three agents answer the request"), with the theme's styles inlined. -->
+  <style>
+    text { font-size: 13px; fill: #080635; }
+    .dg-cap { font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.14em; fill: #543edc; }
+    .dg-node rect { fill: #fff; stroke: #543edc; stroke-width: 1.2; }
+    .dg-solid rect { fill: #080635; stroke: none; }
+    .dg-solid text { fill: #fff; }
+    .dg-solid .dg-cap { fill: #b3a7f2; }
+    .dg-line { stroke: #080635; stroke-width: 1.2; fill: none; }
+    .dg-line-soft { stroke: #543edc; stroke-width: 1; fill: none; stroke-dasharray: 3 3; }
+  </style>
+  <rect x="-20" y="30" width="900" height="244" fill="#fff"/>
+  <defs>
+    <marker id="arr-02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#080635"/></marker>
+    <marker id="arr-02s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#543edc"/></marker>
+  </defs>
+  <!-- the request -->
+  <g class="dg-node">
+    <rect x="0" y="122" width="120" height="56" rx="3"/>
+    <text x="12" y="143" class="dg-cap">REQUEST</text>
+    <text x="12" y="164" style="font-size: 15px; font-weight: 700">questions</text>
+  </g>
+  <!-- the stations -->
+  <g>
+    <g class="dg-line" style="fill: none">
+      <path d="M120 150 H164" marker-end="url(#arr-02)"/>
+      <path d="M300 150 H344" marker-end="url(#arr-02)"/>
+      <path d="M480 150 H524" marker-end="url(#arr-02)"/>
+      <path d="M660 150 H704" marker-end="url(#arr-02)"/>
+    </g>
+    <g class="dg-solid">
+      <rect x="168" y="122" width="132" height="56" rx="3"/>
+      <text x="180" y="143" class="dg-cap">INTAKE</text>
+      <text x="180" y="164" style="font-size: 13px">spec.json</text>
+    </g>
+    <g class="dg-solid">
+      <rect x="348" y="122" width="132" height="56" rx="3"/>
+      <text x="360" y="143" class="dg-cap">IMPLEMENT</text>
+      <text x="360" y="164" style="font-size: 13px">answers.json</text>
+    </g>
+    <g class="dg-solid">
+      <rect x="528" y="122" width="132" height="56" rx="3"/>
+      <text x="540" y="143" class="dg-cap">REVIEW</text>
+      <text x="540" y="164" style="font-size: 13px">findings</text>
+    </g>
+    <g class="dg-node">
+      <rect x="708" y="122" width="152" height="56" rx="3"/>
+      <text x="720" y="143" class="dg-cap">DELIVERED</text>
+      <text x="720" y="164" style="font-size: 15px; font-weight: 700">answers</text>
+    </g>
+  </g>
+  <!-- the rework loop -->
+  <g>
+    <path d="M594 122 C 594 60, 414 60, 414 118" class="dg-line-soft" marker-end="url(#arr-02s)"/>
+    <text x="504" y="56" text-anchor="middle" class="dg-cap">REWORK</text>
+  </g>
+  <!-- your own stations -->
+  <g>
+    <rect x="348" y="214" width="312" height="40" rx="3" style="fill: none; stroke: #543edc; stroke-dasharray: 5 4"/>
+    <text x="504" y="239" text-anchor="middle" style="font-size: 14px; fill: #543edc">+ any agent you add</text>
+  </g>
+</svg>

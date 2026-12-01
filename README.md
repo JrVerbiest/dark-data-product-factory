@@ -13,13 +13,9 @@ pass here. I think not. And does nobody cycle when it rains?"* The city has the 
 Your team builds a **dark factory** that answers questions like this from the city's data: a line
 of AI agents, with nobody in the loop.
 
-```
- request ──▶ intake ──▶ spec.json ──▶ implement ──▶ answers.json ──▶ review ──▶ answers
- (issue.md)    │                          ▲                             │
-               ▼                          └──────── rework ◀────────────┘
-        can't be answered:
-        questions back to the requester
-```
+![The line: a request goes through intake, implement and review, with a rework loop from review back to implement](docs/line.svg)
+
+If intake finds that a request can't be answered, the line stops and sends questions back.
 
 The line already works, but it scores about 25 out of 100 on that question: it does not know how
 the city counts. You find that out from interviews with the city's people and from the data, and
