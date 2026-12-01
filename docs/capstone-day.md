@@ -91,8 +91,9 @@ at $0.01; the baseline line costs about $0.04.
    the answers are right.
 3. **Is your own benchmark sound?** (10 points) Three new cases that score 0 when the agent does
    nothing and 1 for the right answer.
-4. **Is what it delivers governed?** (5 points) If your line leaves a dbt project behind in
-   `output/dbt/`, are its models described and its columns tested?
+4. **Can the city maintain what it delivers?** (5 points) The city's data team works with data
+   products in dbt, and its standard is described models and tested columns. Does your line leave
+   a dbt project behind in `output/dbt/` that meets it?
 
 Two more things earn no points of their own and still decide the first 70. Nobody answers
 questions during the final, so a factory that stops on an ambiguous request scores nothing. The

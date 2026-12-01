@@ -27,8 +27,9 @@ when a day counts as rainy. Those rules are in the heads of the city's people, w
 six short interview videos. Your job is to get them into the agents.
 
 When the capstone ends, every team's factory gets a request nobody has seen. Right answers are 70
-of the 100 points; the rest is for cost and speed, for your own benchmark cases and for a
-documented dbt project.
+of the 100 points. The rest is for cost and speed, for your own benchmark cases, and for
+delivering a data product the city can maintain: its data team works with data products in dbt and
+expects described models and tested columns.
 
 ## Get started
 
