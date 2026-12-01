@@ -23,7 +23,7 @@ POINTS = {"correctness": 70, "efficiency": 15, "benchmark": 10, "governance": 5}
 # Zero from three times the baseline line ($0.07 a run with Haiku 5.5, 2026-11-28). Full marks only
 # at a cent, far below the baseline, so work moved out of the model keeps paying.
 COST_USD = (0.01, 0.21)
-DURATION_S = (180.0, 900.0)  # baseline ~4 min in CI (3 min line + setup): full marks to 3, zero from 15. Check on a CI run
+DURATION_S = (180.0, 900.0)  # baseline line ~2 min on a laptop (2026-12-01), CI setup 5 s: full marks to 3 min, zero from 15
 BENCHMARK_CASES = 3  # new, valid benchmark cases needed for full marks
 
 
