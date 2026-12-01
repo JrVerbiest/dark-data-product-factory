@@ -69,30 +69,30 @@ challenge: **the same right answers, with as little of the work as possible done
 - **A station is code.** The runner only needs `.arun(TASK)`. How much of a station still calls the
   model is up to you.
 
-`dbt` (with `dbt-duckdb`), `duckdb` and `checkup` (with `checkup-dbt`) are
-installed, in the final too. A suggestion: MetricFlow (`mf`) is installed as well, for metrics on a
-semantic model. It earns no points by itself. Nothing is set up for you: where the project lives, how it gets into the workspace and which
-station runs it are yours to design. Measure it like any other change: score, dollars and turns in
-`factory bench report`. The cost scale runs from zero points at $0.21 a run to full marks at $0.01,
-well under what the baseline line costs.
+`dbt` (with `dbt-duckdb`), `duckdb` and `checkup` (with `checkup-dbt`) are installed, in the final
+too. MetricFlow (`mf`) is installed as well, as a suggestion: it earns no points by itself. Nothing
+is set up for you: where the project lives, how it gets into the workspace and which station runs
+it are yours to design. Measure it like any other change: score, dollars and turns in
+`factory bench report`. Cost scores zero at $0.21 a run and full marks at $0.01. The baseline line
+costs about $0.04.
 
 ## What the final scores
 
-1. **Are the answers right?** (70 points) Each question of the request has one right answer, a
-   number or a small table. Within 0.5% counts as right. Does your factory know the city's rules
-   (which counter hours count, local time, which residents Statbel misses) and avoid the classic
-   mistakes (a missing day counted as zero, the wrong period, a sector code that changed)? Does it check its own work?
-2. **Does it finish on its own?** Nobody answers questions during the final. When a request is
-   ambiguous but answerable, does your factory make an assumption and answer, or does it stop?
-3. **What did it cost?** (15 points) Dollars and minutes for the whole line, counted only as far as
+1. **Are the answers right?** (70 points) Each question has one right answer, a number or a small
+   table. Within 0.5% counts as right. That takes the city's rules (which counter hours count,
+   local time, which residents Statbel misses) and avoiding the classic mistakes (a missing day
+   counted as zero, the wrong period, a sector code that changed).
+2. **What did it cost?** (15 points) Dollars and minutes for the whole line, counted only as far as
    the answers are right.
-4. **Is your own benchmark sound?** (10 points) Three new cases that score 0 when the agent does
+3. **Is your own benchmark sound?** (10 points) Three new cases that score 0 when the agent does
    nothing and 1 for the right answer.
-5. **Is what it delivers governed?** (5 points) If your line leaves a dbt project behind in
-   `output/dbt/`, are its models described and its columns tested? Enough to reward it, too little
-   to win on.
-6. **Does it generalise?** The final asks about things the practice requests hardly touch. Did you
-   teach your factory how the city's data works, or what three known requests look like?
+4. **Is what it delivers governed?** (5 points) If your line leaves a dbt project behind in
+   `output/dbt/`, are its models described and its columns tested?
+
+Two things earn no points of their own but decide the first 70. Nobody answers questions during the
+final, so a factory that stops on an ambiguous request scores nothing. And the final asks about
+things the practice requests hardly touch: teach your factory how the city's data works, not what
+three known requests look like.
 
 ### The formula
 
@@ -111,32 +111,23 @@ Ties: lower cost, then shorter duration.
 
 | When | Block | You do |
 |---|---|---|
-| Thursday afternoon | **Kick-off** | Fork, open a Codespace (or `uv sync --extra dev`). Demo of the line on one request. The rules and the questions above. Hand-out: the four interview videos (the organisers share the link at the kick-off), what the city's people told you and what no agent knows yet ([interviews.md](interviews.md) has who is who). |
-| Thursday afternoon | **One agent, the whole loop** | Pick the agent with the most points to win. Benchmark it, read its traces, change its context, repeat. Add cases of your own as you find failures. |
-| Friday | **More agents** | The same loop on other agents, or a new station. Check now and then that the whole line gets better: `factory line` on a practice request, then `factory score`. |
+| Thursday afternoon | **Kick-off** | Fork and open a Codespace. Demo of the line. You get the link to the four interview videos ([interviews.md](interviews.md) has who is who). |
+| Thursday afternoon | **One agent, the whole loop** | Pick the agent with the most points to win. Benchmark, traces, context, repeat. |
+| Friday | **More agents** | The same loop on other agents, or a new station. Now and then, run the whole line on a practice request and score it. |
 | Friday | **Freeze** | Open a pull request from your fork to the organisers' repository. Title: your team name in capitals. Its head commit is what runs. |
-| Friday | **Final** (45') | The organisers open the request and start the pipeline for every team. You watch, and prepare a three-minute story. |
-| Friday, before 13:00 | **Results and retro** | Leaderboard. Per team: the change that mattered most, one thing that did not work, and how well your benchmark predicted your final score. |
+| Friday | **Final** (45') | The organisers open the request and start the pipeline for every team. You prepare a three-minute story. |
+| Friday, before 13:00 | **Results and retro** | Leaderboard. Per team: the change that mattered most, and one thing that did not work. |
 
 ### Notes
 
-**Benchmark.** `factory bench run implement --agent agents/<x> --label v1 --repeats 3`, then
-`factory bench report`. Your cases and every file they need live under `benchmark/cases/`; see
-[benchmark.md](benchmark.md).
-
 **Traces.** Every run writes `trace.jsonl` and `summary.json` under `runs/`. With Phoenix running
-(`make phoenix`, or automatically in a Codespace) every run is also a trace at http://localhost:6006,
-with the model calls, the tool calls, and the reasoning when an agent reasons (`effort=`).
+(automatic in a Codespace) every run is also a trace at http://localhost:6006.
 
-**Context.** Anything that moves the score, the cost or the turns. Tools are options, not
-requirements. Each agent's README lists a few to try. A skill or a tool that doesn't move the
-numbers is context you pay for on every run.
+**Context.** A skill or a tool that doesn't move the score, the cost or the turns is context you
+pay for on every run.
 
-**One set of definitions.** A dark factory only works when every station means the same thing by
-"resident" or "full". The data shows what happened; how the city *counts* it lives in people's
-heads, in the [interviews](interviews.md). Writing those rules down once, as a skill or as a
-semantic model, gives intake, implement and review one source of truth, and it carries over to the
-final.
+**One set of definitions.** The data shows what happened; how the city *counts* it is in the
+[interviews](interviews.md). Write those rules down once, in a place every station reads.
 
 **Practice runs.** `factory line` on a practice request is the final in small: the same line and the
 same scoring, with public right answers. It takes a few minutes and a few cents a run, and it is the

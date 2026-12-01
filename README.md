@@ -4,8 +4,11 @@ Capstone project of the AI engineering bootcamp.
 
 ## The goal
 
-Residents of Leuven send questions about their city. Your team builds a **dark factory** that
-answers them from the city's data: a line of AI agents, with nobody in the loop.
+A resident of the Brusselsestraat writes to the city: *"My neighbour says it is mostly cars that
+pass here. I think not. And does nobody cycle when it rains?"* The city has the counts to settle it.
+
+Your team builds a **dark factory** that answers questions like this from the city's data: a line
+of AI agents, with nobody in the loop.
 
 ```
  request ──▶ intake ──▶ spec.json ──▶ implement ──▶ answers.json ──▶ review ──▶ answers
@@ -15,10 +18,12 @@ answers them from the city's data: a line of AI agents, with nobody in the loop.
         questions back to the requester
 ```
 
-The line already works, but it gets most answers wrong. You make it better by giving the agents
-context: instructions, skills, tools. On Friday at 13:00 every team's factory answers a request
-nobody has seen. The score is mostly the right answers, with some points for cost and speed, your
-own benchmark cases and a documented dbt project.
+The line already works, but it scores about 25 out of 100 on that question: it does not know how
+the city counts. You find that out from interviews with the city's people and from the data, and
+you teach it to the agents: instructions, skills, tools.
+
+On Friday every team's factory answers a request nobody has seen. The score is mostly the right
+answers, with some points for cost and speed, your own benchmark cases and a documented dbt project.
 
 ## Get started
 
