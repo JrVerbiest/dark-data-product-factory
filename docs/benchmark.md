@@ -3,7 +3,7 @@
 ```bash
 factory bench run <station> [--case <id>] [--repeats 3] [--agent agents/<x>] [--label v2]
 factory bench run <station> --oracle      # grade the right answers: always 1.0
-factory bench report [--stage <station>]  # every recorded run, best first
+factory bench report [<station>]          # every recorded run, best first
 factory bench check benchmark/cases/<station>/<case>.yaml   # is my case valid?
 ```
 
@@ -127,7 +127,7 @@ Practise that on a public request:
 
 ```bash
 factory line --issue benchmark/products/buurten/issue.md
-factory score runs/<the line run>
+factory score                 # the latest line run; or factory score runs/<a line run>
 ```
 
 ## Keyword graders

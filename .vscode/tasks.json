@@ -16,7 +16,7 @@
     { "label": "Factory: run the whole line on a practice request", "type": "shell", "problemMatcher": [],
       "command": ".venv/bin/factory line --issue benchmark/products/${input:request}/issue.md" },
     { "label": "Factory: score the latest line run", "type": "shell", "problemMatcher": [],
-      "command": ".venv/bin/factory score \"$(dirname \"$(ls runs/*/line_summary.json | tail -1)\")\"" },
+      "command": ".venv/bin/factory score" },
     {
       "label": "opencode",
       "type": "shell",

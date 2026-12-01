@@ -41,7 +41,7 @@ expects described models and tested columns.
    ```bash
    factory bench run intake --repeat 3                        # one station, on its benchmark cases
    factory line --issue benchmark/products/fietsers/issue.md  # the whole line, on the question above
-   factory score runs/<the line run>                          # scored the way the final scores it
+   factory score                                              # that run, scored the way the final scores it
    ```
 
 4. Carry on in [docs/capstone-day.md](docs/capstone-day.md). If you've never used a terminal it

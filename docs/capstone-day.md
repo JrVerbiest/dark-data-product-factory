@@ -48,7 +48,7 @@ start with `Factory:`).
    rows yourself.
 7. **Do the same for implement**, with the same rules in `agents/implement/instructions.md`. Then
    run the whole line: `factory line --issue benchmark/products/fietsers/issue.md` and
-   `factory score runs/<the folder it printed>`.
+   `factory score`, which scores the run you just did.
 8. **Next steps**, when the instructions get long: each agent's README lists them, cheapest first.
 9. **Hand in**, before the freeze. In the *Source Control* panel on the left: type a message, press
    *Commit*, then *Sync Changes*. On GitHub, open your fork, press *Contribute > Open pull

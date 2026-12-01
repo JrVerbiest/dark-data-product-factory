@@ -5,25 +5,18 @@ rounds it allows. The final runs this folder from your fork.
 
 ## How to work
 
-Start with one agent, the one that loses the most points, and work in a copy so you can compare:
+Start with one agent, the one that loses the most points, and change it where it is.
 
-```bash
-cp -r agents/implement agents/implement-ourteam
-```
-
-1. **Benchmark.** Add a case of your own in `benchmark/cases/<station>/`, then run
-   `factory bench run implement --agent agents/implement-ourteam --label v1 --repeats 3`
+1. **Benchmark.** Add a case of your own in `benchmark/cases/<station>/`, then score the agent as
+   it is: `factory bench run implement --label baseline --repeats 3`
 2. **Traces.** Open the runs that lost points in Phoenix (http://localhost:6006), or read
-   `runs/bench-…/<case>-r<n>/trace.jsonl`. What went wrong?
+   `runs/bench-…/<case>-r<n>/trace.jsonl`, until you know what went wrong.
 3. **Context.** Change one thing: the instructions, a skill, a tool, an MCP server.
-4. **Repeat.** Run the benchmark again (`--label v2`) and compare with `factory bench report`.
-   Keep the change if the score went up, and undo it if it didn't.
+4. **Repeat.** Run the benchmark again with a new label (`--label rules`) and compare the two in
+   `factory bench report implement`. Commit the change if the score went up. If it didn't, throw
+   it away: *Discard Changes* in the Source Control panel, or `git restore agents/implement`.
 
-When the agent stops improving, copy it back and take the next one:
-
-```bash
-rm -rf agents/implement && cp -r agents/implement-ourteam agents/implement
-```
+When the agent stops improving, take the next one.
 
 ## What an agent is
 

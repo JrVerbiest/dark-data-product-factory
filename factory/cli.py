@@ -37,12 +37,18 @@ def line(issue: Path, swaps: tuple[str, ...], max_rework: int | None) -> None:
 
 
 @main.command()
-@click.argument("run_dir", type=click.Path(exists=True, path_type=Path))
+@click.argument("run_dir", type=click.Path(exists=True, path_type=Path), required=False)
 @click.option("--answers", "right", type=click.Path(exists=True, path_type=Path), default=None,
               help="The right answers (default: the practice request's answers.json, found from the issue)")
-def score(run_dir: Path, right: Path | None) -> None:
-    """Score a line run, the way the final does (without the benchmark points)."""
+def score(run_dir: Path | None, right: Path | None) -> None:
+    """Score a line run, the way the final does (without the benchmark points). Default: the latest."""
     from factory import competition
+
+    if not run_dir:
+        runs = sorted(p.parent for p in paths.RUNS.glob("*/line_summary.json"))
+        if not runs:
+            raise SystemExit("no line run yet: start one with factory line --issue <request>")
+        run_dir = runs[-1]
 
     summary = json.loads((run_dir / "line_summary.json").read_text())
     right = right or next((p.parent / "answers.json" for p in paths.PRODUCTS.glob("*/issue.md")
@@ -112,11 +118,13 @@ def bench_run(stage: str, agent_dir: Path | None, cases: tuple[str, ...], oracle
 
 
 @bench.command("report")
-@click.option("--stage", default=None)
-def bench_report(stage: str | None) -> None:
+@click.argument("station", required=False)
+@click.option("--stage", default=None, hidden=True)
+def bench_report(station: str | None, stage: str | None) -> None:
     """Every recorded benchmark run (benchmark/results/), best first."""
     from benchmark.harness import load_results
 
+    stage = station or stage
     t = Table("finished", "stage", "label", "fingerprint", "score", "$ total", "$/run", "turns", "s/run", "cases")
     for r in sorted(load_results(), key=lambda r: (r["stage"], -r["score"])):
         if stage and r["stage"] != stage:
