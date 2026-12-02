@@ -70,7 +70,9 @@ parking request is the worked example: `products/parkeren/spec.json` and the rev
 the parking rules in full, so you can see what a good spec and a good analysis look like.
 
 A case is **valid** when doing nothing scores 0 and the right answer scores 1: `factory bench check`
-tests that, `pytest` tests it for every case, and the final counts your valid new cases.
+tests that, and `pytest` tests it for every case. The final counts your new cases that are valid
+and that the baseline agents don't already pass: a case the untouched baseline gets right tells you
+nothing about your changes.
 
 ## Writing your own cases
 

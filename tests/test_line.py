@@ -52,13 +52,37 @@ def test_line_reworks_until_the_shape_is_right(tmp_path, monkeypatch):
     assert s["points"]["correctness"] == 35.0 and s["points"]["efficiency"] == 7.5
     assert s["points"]["governance"] == 0 and sum(competition.POINTS.values()) == 100
 
-    # a dbt manifest in the submission: one of two models described, one of two declared columns tested
-    (sub / "manifest.json").write_text(json.dumps({"nodes": {
-        "model.a": {"resource_type": "model", "unique_id": "model.a", "description": "x", "columns": {"c": {}, "d": {}}},
-        "model.b": {"resource_type": "model", "unique_id": "model.b", "description": "", "columns": {}},
-        "test.t": {"resource_type": "test", "attached_node": "model.a", "column_name": "c"}}}))
-    assert competition.governance(sub / "manifest.json")[0] == 0.5
-    assert competition.score(sub, right, duration_s=60, cost_usd=0.0)["points"]["governance"] == 1.2  # 5 x 0.5 x 0.5
+    # own benchmark: a valid case counts unless the baseline already passes it
+    cases = {"a.yaml": [True, ""], "b.yaml": [True, ""], "c.yaml": [False, ""]}
+    assert competition.score(sub, right, cases=cases)["points"]["benchmark"] == 6.7  # no baseline run: 2 of 3
+    assert competition.score(sub, right, cases=cases, baseline={"a.yaml": 1.0, "b.yaml": 0.4})["points"]["benchmark"] == 3.3
+
+
+def test_governance_counts_the_models_the_answers_come_from(tmp_path, monkeypatch):
+    monkeypatch.setattr(paths, "RUNS", tmp_path / "runs")
+    project = tmp_path / "dbt"
+    (project / "models").mkdir(parents=True)
+    (project / "dbt_project.yml").write_text("name: city\nprofile: city\nmodel-paths: [models]\n")
+    (project / "profiles.yml").write_text(
+        "city:\n  target: dev\n  outputs:\n    dev: {type: duckdb, path: output/dbt/city.duckdb}\n")
+    (project / "models" / "days.sql").write_text("select datum, neerslag_mm from read_csv('data/weer.csv')")
+    (project / "models" / "loose.sql").write_text("select 1 as x")  # described nowhere, but not behind the answers
+    (project / "models" / "answers.sql").write_text(
+        "select 'Q1' as question, cast(null as varchar) as key, count(*)::double as value from {{ ref('days') }}\n"
+        "union all select 'Q2', 'dry', count(*) from {{ ref('days') }} where neerslag_mm = 0\n"
+        "union all select 'Q2', 'wet', count(*) from {{ ref('days') }} where neerslag_mm > 0")
+    (project / "models" / "schema.yml").write_text(
+        "models:\n  - name: days\n    description: one row per day\n    columns:\n"
+        "      - name: datum\n        data_tests: [not_null]\n      - name: neerslag_mm\n  - name: answers\n")
+
+    assert competition.rebuild(project, tmp_path / "rebuilt").startswith("built")
+    from_dbt = json.loads((tmp_path / "rebuilt" / "dbt_answers.json").read_text())
+    assert set(from_dbt) == {"Q1", "Q2"} and set(from_dbt["Q2"]) == {"dry", "wet"}
+    # 2 models behind the answers, 1 described; 2 declared columns, 1 tested; the answers are the model's
+    assert competition.governance(tmp_path / "rebuilt", from_dbt)[0] == 0.5
+    # answers that did not come from the model: Q1 is another number, so half of them are reproduced
+    assert competition.governance(tmp_path / "rebuilt", {**from_dbt, "Q1": 1})[0] == 0.25
+    assert competition.governance(None, from_dbt)[0] == 0 and competition.governance(tmp_path / "rebuilt", None)[0] == 0
 
 
 def test_case_change_needs_more_than_the_noise():

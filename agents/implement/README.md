@@ -24,9 +24,11 @@ applied, or a messy file read the wrong way.
 
 **Challenge.** Every run, the model writes SQL for rules that never change. Put the rules in a dbt
 project under `agents/` (models with a description and tests, on the CSV files), get it into the
-workspace and built, and let the agent select from the models. The project it leaves in
-`output/dbt/` is what the governance points read (`output/dbt/target/manifest.json`), and
-`dbt build` fails when a test fails, before a reviewer has spent a token. How few model turns does
+workspace and built, and let the agent select from the models. The final builds the project it
+leaves in `output/dbt/` again and reads the governance points from that build: its `answers` model
+has to give the numbers in `answers.json`
+([the contract](../../docs/capstone-day.md#the-dbt-project-your-line-delivers)). `dbt build` fails
+when a test fails, before a reviewer has spent a token. How few model turns does
 an answer take when the definitions already exist? What is left for the model to do?
 
 **Cases to add**

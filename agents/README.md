@@ -139,7 +139,7 @@ Off the line, as help for your team. These never run in the final, so they cost 
 - A mutation tester for your dbt project. It plants one small bug at a time in a model (a
   `LEFT JOIN` becomes an `INNER JOIN`, `sum` becomes `avg`, a `WHERE` loses a condition), runs
   `dbt build`, and lists the bugs no test noticed. The governance score counts how many columns
-  have a test; this tells you whether those tests would catch a wrong rule.
+  behind the answers have a test; this tells you whether those tests would catch a wrong rule.
   [dbt-saboteur](https://github.com/johnmikel/dbt-saboteur) does it, but it's a young Go tool that
   isn't installed, and it won't be in the final. The Codespace has Go, so
   `go install github.com/johnmikel/dbt-saboteur@latest` gets it. A home-made one is a short script: change one thing in a copy of a model, build, see

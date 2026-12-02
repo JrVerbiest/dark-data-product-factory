@@ -2,16 +2,20 @@
 
 Used by .github/workflows/competition.yml (the runbook is in the organisers' oracle repo). Two jobs, two trust levels:
 
-    run    (API key, runs team code)     factory line ... ; factory ci export-submission submission/
-    grade  (hidden answers, no team code) factory ci check-cases ... ; factory ci score submission/ ...
+    run       (API key, runs team code)       factory line ... ; factory ci export-submission submission/
+    rebuild   (no secrets, runs team dbt)     factory ci rebuild submission/dbt --out rebuilt/
+    baseline  (organisers' key, their agents) factory ci baseline-cases <the team's new cases> --out baseline.json
+    grade     (hidden answers, no team code)  factory ci check-cases ... ; factory ci score submission/ ...
 
-Everything that crosses the job boundary is data: grade only reads JSON.
+Everything that crosses a job boundary is data: grade only reads JSON.
 """
 
 from __future__ import annotations
 
 import json
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +28,8 @@ POINTS = {"correctness": 70, "efficiency": 15, "benchmark": 10, "governance": 5}
 # at a cent, far below the baseline, so work moved out of the model keeps paying.
 COST_USD = (0.01, 0.21)
 DURATION_S = (180.0, 900.0)  # baseline line ~2 min on a laptop (2026-12-01), CI setup 5 s: full marks to 3 min, zero from 15
-BENCHMARK_CASES = 3  # new, valid benchmark cases needed for full marks
+BENCHMARK_CASES = 3  # new, valid benchmark cases the baseline does not pass, needed for full marks
+BASELINE_PASS = 0.99  # a case the baseline scores this or more on tells a team nothing: it does not count
 
 
 def export_submission(dest: Path) -> Path | None:
@@ -37,33 +42,81 @@ def export_submission(dest: Path) -> Path | None:
     shutil.copy(summaries[-1], dest / "line_summary.json")
     if (a := run / "workspace" / "output" / "answers.json").is_file():
         shutil.copy(a, dest / "answers.json")
-    if (m := run / "workspace" / MANIFEST).is_file():
-        shutil.copy(m, dest / "manifest.json")
+    if (run / "workspace" / DBT / "dbt_project.yml").is_file():
+        shutil.copytree(run / "workspace" / DBT, dest / "dbt", ignore=_NOT_SOURCE, dirs_exist_ok=True)
     for s in run.glob("*/summary.json"):
         (dest / "runs" / s.parent.name).mkdir(parents=True, exist_ok=True)
         shutil.copy(s, dest / "runs" / s.parent.name / "summary.json")
     return dest
 
 
-MANIFEST = Path("output") / "dbt" / "target" / "manifest.json"  # where the line leaves its dbt project's manifest
+DBT = Path("output") / "dbt"  # where the line leaves its dbt project
+_NOT_SOURCE = shutil.ignore_patterns("target", "logs", "dbt_packages", "*.duckdb*", ".git")  # built, not written
 
 
-def governance(manifest: Path) -> tuple[float, str]:
-    """How well the delivered dbt project is described and tested: the mean of the share of models
-    with a description and the share of declared columns with a test. The same numbers as checkup's
-    `dbt_models_with_description` / `dbt_models` and `dbt_column_test_coverage`. Reads JSON only."""
+def rebuild(project: Path, out: Path, timeout: int = 900) -> str:
+    """Build the delivered dbt project again, in a fresh workspace with the same data, and write what
+    that gives to `out`: manifest.json and dbt_answers.json (the rows of its `answers` model).
+    Returns what happened. This runs the team's SQL and macros: call it where there are no secrets."""
+    out.mkdir(parents=True, exist_ok=True)
+    if not (project / "dbt_project.yml").is_file():
+        return "no dbt project in output/dbt"
+    ws = workspace.create(paths.RUNS / workspace.new_run_id("rebuild"))
+    shutil.copytree(project, ws / DBT, ignore=_NOT_SOURCE)
+    dbt = [str(Path(sys.executable).with_name("dbt"))]
+    where = ["--project-dir", str(DBT), "--profiles-dir", str(DBT)]
     try:
-        nodes = list(json.loads(manifest.read_text())["nodes"].values())
-        models = [n for n in nodes if n.get("resource_type") == "model"]
-        columns = {(m["unique_id"], c) for m in models for c in m.get("columns") or {}}
-        tested = {(n.get("attached_node"), n.get("column_name")) for n in nodes if n.get("resource_type") == "test"}
-        described = sum(1 for m in models if (m.get("description") or "").strip())
-    except Exception:  # noqa: BLE001 - no manifest, or not a manifest: no governance points
-        return 0.0, "no dbt manifest at output/dbt/target/manifest.json"
-    if not models:
-        return 0.0, "the dbt project has no models"
-    d, t = described / len(models), (len(columns & tested) / len(columns) if columns else 0.0)
-    return (d + t) / 2, f"{len(models)} models: {d:.0%} described, {t:.0%} of {len(columns)} declared columns tested"
+        build = subprocess.run([*dbt, "build", *where], cwd=ws, capture_output=True, text=True, timeout=timeout, check=False)
+        (out / "rebuild.log").write_text(build.stdout[-20000:] + build.stderr[-5000:])
+        if build.returncode != 0:
+            return "dbt build failed (see rebuild.log)"
+        shutil.copy(ws / DBT / "target" / "manifest.json", out / "manifest.json")
+        show = subprocess.run([*dbt, "show", "--select", "answers", "--output", "json", "--limit", "100000", "--quiet",
+                               *where], cwd=ws, capture_output=True, text=True, timeout=timeout, check=False)
+        rows = json.loads(show.stdout)["show"]
+    except Exception as exc:  # noqa: BLE001 - a project that does not build earns nothing, it does not stop the scoring
+        return f"{type(exc).__name__}: {str(exc)[:200]}"
+    found: dict[str, Any] = {}
+    for r in rows:  # question, key, value: key is empty for a question with one number
+        if r.get("key") in (None, ""):
+            found[str(r["question"])] = r["value"]
+        else:
+            found.setdefault(str(r["question"]), {})[str(r["key"])] = r["value"]
+    (out / "dbt_answers.json").write_text(json.dumps(found))
+    return f"built, answers model has {len(rows)} rows"
+
+
+def governance(rebuilt: Path | None, given: Any) -> tuple[float, str]:
+    """Is the delivered data product the one the answers came from, and is it described and tested?
+
+    Read from the organisers' own rebuild of the project (`rebuild`), not from what the team's run wrote.
+    Counts the `answers` model and every model it is built on: the mean of the share with a
+    description and the share of declared columns with a test (checkup's `dbt_models_with_description`
+    and `dbt_column_test_coverage`), times the share of the delivered answers that the rebuilt
+    `answers` model reproduces. Reads JSON only."""
+    try:
+        nodes = json.loads((rebuilt / "manifest.json").read_text())["nodes"]
+        from_dbt = json.loads((rebuilt / "dbt_answers.json").read_text())
+    except Exception:  # noqa: BLE001 - not rebuilt, or it did not build: no governance points
+        return 0.0, "no dbt project in output/dbt that builds and has an answers model"
+    models = {k: n for k, n in nodes.items() if n.get("resource_type") == "model"}
+    todo = [k for k, n in models.items() if n.get("name") == "answers"]
+    if not todo:
+        return 0.0, "the dbt project has no model named answers"
+    used: dict[str, Any] = {}
+    while todo:  # the answers model and everything upstream of it
+        k = todo.pop()
+        if k in models and k not in used:
+            used[k] = models[k]
+            todo += (models[k].get("depends_on") or {}).get("nodes") or []
+    columns = {(k, c) for k, m in used.items() for c in m.get("columns") or {}}
+    tested = {(n.get("attached_node"), n.get("column_name")) for n in nodes.values() if n.get("resource_type") == "test"}
+    d = sum(1 for m in used.values() if (m.get("description") or "").strip()) / len(used)
+    t = len(columns & tested) / len(columns) if columns else 0.0
+    same = answers.score(from_dbt, given) if isinstance(given, dict) and given else {}
+    match = sum(same.values()) / len(same) if same else 0.0
+    return match * (d + t) / 2, (f"{len(used)} models behind the answers: {d:.0%} described, {t:.0%} of "
+                                 f"{len(columns)} declared columns tested; they reproduce {match:.0%} of the answers")
 
 
 def valid_case(path: Path) -> tuple[bool, str]:
@@ -90,7 +143,8 @@ def _scale(x: float | None, lo_hi: tuple[float, float]) -> float:
 
 
 def score(submission: Path, right: Path, duration_s: float | None = None, cost_usd: float | None = None,
-          cases: dict[str, Any] | None = None) -> dict[str, Any]:
+          cases: dict[str, Any] | None = None, baseline: dict[str, float] | None = None,
+          rebuilt: Path | None = None) -> dict[str, Any]:
     """Score one team. Reads only JSON: runs no team code."""
     given = answers.load(submission / "answers.json")
     per_q = answers.score(given, json.loads(right.read_text()))
@@ -110,11 +164,15 @@ def score(submission: Path, right: Path, duration_s: float | None = None, cost_u
         (" (measured on the key)" if cost_usd is not None else " (from the runs)") + \
         (f", {duration_s / 60:.0f} min" if duration_s is not None else ", duration unknown") + ", scaled by correctness"
 
-    ok = sum(1 for v in (cases or {}).values() if v[0])
+    # A case counts when it is valid and the organisers' baseline does not already pass it.
+    valid = [c for c, v in (cases or {}).items() if v[0]]
+    ok = sum(1 for c in valid if (baseline or {}).get(c, 0.0) < BASELINE_PASS)
     part["benchmark"] = min(ok, BENCHMARK_CASES) / BENCHMARK_CASES
-    detail["benchmark"] = f"{ok} of {len(cases or {})} new cases valid (need {BENCHMARK_CASES})"
+    detail["benchmark"] = (f"{ok} of {len(cases or {})} new cases count (need {BENCHMARK_CASES}): {len(valid)} valid" +
+                           (f", the baseline already passes {len(valid) - ok}" if baseline is not None
+                            else ", baseline not run on them"))
 
-    share, why = governance(submission / "manifest.json")
+    share, why = governance(rebuilt, given)
     part["governance"] = part["correctness"] * share
     detail["governance"] = why + ", scaled by correctness"
 

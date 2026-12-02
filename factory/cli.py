@@ -6,12 +6,13 @@ import asyncio
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import click
 from rich.console import Console
 from rich.table import Table
 
-from factory import paths
+from factory import paths, workspace
 
 console = Console()
 STATIONS = ["intake", "implement", "review", "line"]
@@ -60,13 +61,14 @@ def score(run_dir: Path | None, right: Path | None) -> None:
     sub = run_dir / "submission"
     (sub / "runs").mkdir(parents=True, exist_ok=True)
     (sub / "answers.json").write_text(json.dumps(summary.get("answers")))
-    if (m := run_dir / "workspace" / competition.MANIFEST).is_file():
-        (sub / "manifest.json").write_text(m.read_text())
     for s in run_dir.glob("*/summary.json"):
         (sub / "runs" / s.parent.name).mkdir(exist_ok=True)
         (sub / "runs" / s.parent.name / "summary.json").write_text(s.read_text())
     started = datetime.strptime(run_dir.name[:15], "%Y%m%d-%H%M%S").timestamp()
-    s = competition.score(sub, right, duration_s=(run_dir / "line_summary.json").stat().st_mtime - started)
+    duration = (run_dir / "line_summary.json").stat().st_mtime - started
+    built = competition.rebuild(run_dir / "workspace" / competition.DBT, run_dir / "rebuilt")  # as the final does
+    console.print(f"[dim]dbt project: {built}[/]")
+    s = competition.score(sub, right, duration_s=duration, rebuilt=run_dir / "rebuilt")
     console.print(competition.score_markdown(run_dir.name, s), markup=False)
 
 
@@ -217,19 +219,58 @@ def ci_check_cases(case_files: tuple[Path, ...], out: Path) -> None:
     out.write_text(json.dumps({str(f): valid_case(f) for f in case_files}, indent=2))
 
 
+@ci.command("baseline-cases")
+@click.argument("case_files", nargs=-1, type=click.Path(exists=True, path_type=Path))
+@click.option("--out", type=click.Path(path_type=Path), required=True)
+def ci_baseline_cases(case_files: tuple[Path, ...], out: Path) -> None:
+    """Run the baseline agents in agents/ once on each case; write {case: score}."""
+    from benchmark.core import Case
+    from benchmark.harness import STAGES, run_case
+
+    bench_dir = paths.RUNS / workspace.new_run_id("baseline-cases")
+    sem = asyncio.Semaphore(3)
+
+    async def one(f: Path) -> tuple[str, float]:
+        case = Case.load(f)
+        async with sem:
+            s = await run_case(STAGES[case.stage], case, bench_dir, None, False, False, 0)
+        if s.get("status") == "error" or str(s.get("status")).endswith("_failed"):  # the model could not be reached: that says nothing about the case
+            raise RuntimeError(s["status"])
+        return str(f), s["score"]
+
+    async def every() -> list[Any]:
+        return await asyncio.gather(*[one(f) for f in case_files], return_exceptions=True)
+
+    # A case the baseline could not be run on is left out: it then counts on being valid alone.
+    out.write_text(json.dumps(dict(r for r in asyncio.run(every()) if not isinstance(r, BaseException)), indent=2))
+
+
+@ci.command("rebuild")
+@click.argument("project", type=click.Path(path_type=Path))
+@click.option("--out", type=click.Path(path_type=Path), required=True)
+def ci_rebuild(project: Path, out: Path) -> None:
+    """Build a delivered dbt project again in a fresh workspace; write manifest.json and dbt_answers.json."""
+    from factory.competition import rebuild
+
+    print(rebuild(project, out))
+
+
 @ci.command("score")
 @click.argument("submission", type=click.Path(path_type=Path))
 @click.option("--answers", "right", type=click.Path(exists=True, path_type=Path), required=True)
 @click.option("--cases", type=click.Path(path_type=Path), default=None, help="Output of check-cases")
+@click.option("--baseline", type=click.Path(path_type=Path), default=None, help="Output of baseline-cases")
+@click.option("--rebuilt", type=click.Path(path_type=Path), default=None, help="Output folder of rebuild")
 @click.option("--duration-s", type=float, default=None)
 @click.option("--cost-usd", type=float, default=None, help="Measured spend of the team's key")
 @click.option("--team", default="team")
-def ci_score(submission: Path, right: Path, cases: Path | None, duration_s: float | None, cost_usd: float | None,
-             team: str) -> None:
+def ci_score(submission: Path, right: Path, cases: Path | None, baseline: Path | None, rebuilt: Path | None,
+             duration_s: float | None, cost_usd: float | None, team: str) -> None:
     from factory import competition
 
     c = json.loads(cases.read_text()) if cases and cases.exists() else {}
-    s = competition.score(submission, right, duration_s, cost_usd, c)
+    b = json.loads(baseline.read_text()) if baseline and baseline.exists() else None
+    s = competition.score(submission, right, duration_s, cost_usd, c, b, rebuilt)
     out = Path("factory-out")
     out.mkdir(exist_ok=True)
     (out / "score.json").write_text(json.dumps(s, indent=2))

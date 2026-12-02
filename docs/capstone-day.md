@@ -90,10 +90,12 @@ at $0.01; the baseline line costs about $0.04.
 2. **What did it cost?** (15 points) Dollars and minutes for the whole line, counted only as far as
    the answers are right.
 3. **Is your own benchmark sound?** (10 points) Three new cases that score 0 when the agent does
-   nothing and 1 for the right answer.
+   nothing and 1 for the right answer, and that the baseline agents don't already pass. A case
+   about a rule from the videos does that, because the baseline doesn't know the rules.
 4. **Can the city maintain what it delivers?** (5 points) The city's data team works with data
    products in dbt, and its standard is described models and tested columns. Does your line leave
-   a dbt project behind in `output/dbt/` that meets it?
+   a dbt project behind in `output/dbt/` that meets it, and do the answers come out of it? The
+   [contract](#the-dbt-project-your-line-delivers) is below.
 
 Two more things earn no points of their own and still decide the first 70. Nobody answers
 questions during the final, so a factory that stops on an ambiguous request scores nothing. The
@@ -108,10 +110,33 @@ In `factory/competition.py`, tested in `tests/test_line.py`.
 |---|---:|---|
 | Correctness | 70 | Per question, the share of its values within 0.5% of the right answer; the mean over the questions |
 | Efficiency | 15 | Correctness × the mean of a cost score and a time score, linear between full marks and zero (`COST_USD`, `DURATION_S`). Time from GitHub, cost from the team's own OpenRouter key |
-| Own benchmark | 10 | New, valid cases under `benchmark/cases/` (doing nothing scores 0, the right answer scores 1); 3 = full marks |
-| Governance | 5 | Correctness × the mean of two shares in `output/dbt/target/manifest.json`, the manifest `dbt build` writes: models with a description, and declared columns with a test. No dbt project: 0. `checkup run` shows the same numbers (`dbt_models_with_description`, `dbt_column_test_coverage`) |
+| Own benchmark | 10 | New cases under `benchmark/cases/` that are valid (doing nothing scores 0, the right answer scores 1) and that the organisers' baseline agents score below 0.99 on in one run; 3 = full marks |
+| Governance | 5 | Correctness × the share of your answers the rebuilt `answers` model reproduces × the mean of two shares over the models behind `answers`: models with a description, and declared columns with a test. No dbt project: 0 |
 
 Ties: lower cost, then shorter duration.
+
+### The dbt project your line delivers
+
+The organisers don't trust the files your run leaves behind. They take the project from
+`output/dbt/` and build it again themselves, in a fresh workspace with the same `data/` folder:
+
+```bash
+dbt build --project-dir output/dbt --profiles-dir output/dbt   # run from the workspace folder
+```
+
+For the governance points the project has to do three things.
+
+- **Build that way.** `profiles.yml` is in the project folder, and paths to the CSV files are
+  relative to the workspace (`data/weer.csv`). A failing test fails the build.
+- **Have a model named `answers`** with one row per number: `question` (`Q1`), `key` (the key in
+  the answer format, empty for a question with one number) and `value`. Your `answers.json` has to
+  hold the same numbers, within 0.5%.
+- **Describe and test what `answers` is built on.** Only `answers` and the models upstream of it
+  count. A described model that the answers don't use earns nothing.
+
+`factory score` does the same rebuild on your practice run and tells you what it found.
+`checkup run` shows the description and test shares for the whole project
+(`dbt_models_with_description`, `dbt_column_test_coverage`).
 
 ## Schedule
 

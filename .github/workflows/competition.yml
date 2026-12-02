@@ -4,8 +4,10 @@
 # From the team's commit only `agents/` (run job) and `benchmark/cases/` (grade job, data files only)
 # are overlaid; everything else is this repository's code.
 #
-#   run    has the API key, runs team code       ─▶ artifact `submission` (answers.json, run summaries)
-#   grade  has the right answers, no team code   ─▶ score.json, score.md
+#   run       has the team's API key, runs team code     ─▶ artifact `submission` (answers.json, run summaries, dbt project)
+#   rebuild   no secrets, builds the team's dbt project  ─▶ artifact `rebuilt` (manifest.json, dbt_answers.json)
+#   baseline  organisers' key and agents, team's cases   ─▶ artifact `baseline` (the baseline's score per new case)
+#   grade     has the right answers, no team code        ─▶ score.json, score.md
 #
 # Design, runbook and the loopholes that remain: in the organisers' oracle repo
 name: "competition · final challenge"
@@ -88,8 +90,66 @@ jobs:
           path: submission/
           if-no-files-found: ignore
 
-  grade:
+  # The delivered dbt project, built again from scratch: governance is read from this build, not from
+  # what the team's run wrote. It runs the team's SQL and macros, so this job has no secrets.
+  rebuild:
     needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/factory-setup
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: submission-${{ inputs.team }}
+          path: submission/
+      - run: factory ci rebuild submission/dbt --out rebuilt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rebuilt-${{ inputs.team }}
+          path: rebuilt/
+          if-no-files-found: ignore
+
+  # The organisers' baseline agents, once on each of the team's new cases: a case counts for the
+  # benchmark points when the baseline does not already pass it. On the organisers' key, so the
+  # team's measured cost is not touched. The cases are data; no team code runs here.
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/factory-setup
+      - name: Run the baseline on the team's new benchmark cases
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          git fetch --quiet --no-tags --depth 1 "https://github.com/$REPO.git" "$SHA"
+          rm -rf benchmark/cases
+          git checkout --quiet FETCH_HEAD -- benchmark/cases
+          find benchmark/cases -type f ! \( -name '*.yaml' -o -name '*.yml' -o -name '*.md' -o -name '*.json' -o -name '*.csv' \) -delete
+          find benchmark/cases -type l -delete
+          git diff --cached --name-only --diff-filter=A HEAD -- benchmark/cases \
+            | { grep -E '^benchmark/cases/[a-z_]+/[^/]+\.yaml$' || true; } | head -6 \
+            | xargs -r factory ci baseline-cases --out baseline.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-${{ inputs.team }}
+          path: baseline.json
+          if-no-files-found: ignore
+
+  grade:
+    needs: [run, rebuild, baseline]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -118,6 +178,16 @@ jobs:
         with:
           name: submission-${{ inputs.team }}
           path: submission/
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: rebuilt-${{ inputs.team }}
+          path: rebuilt/
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: baseline-${{ inputs.team }}
+          path: baseline/
       - name: Fetch the hidden answers
         if: hashFiles(format('benchmark/products/{0}/answers.json', inputs.oracle)) == ''
         uses: actions/checkout@v4
@@ -139,7 +209,7 @@ jobs:
             --jq '.jobs[] | select(.name == "run") | (.completed_at | fromdate) - (.started_at | fromdate)')
           # Cost as OpenRouter measured it on that key; the run summaries' own figure is only a fallback.
           cost=""; [ -n "$LLM_API_KEY" ] && cost=$(factory ci key-usage) || true
-          factory ci score submission --answers "$right" --cases cases.json --duration-s "$duration" ${cost:+--cost-usd "$cost"} --team "$TEAM"
+          factory ci score submission --answers "$right" --cases cases.json --baseline baseline/baseline.json --rebuilt rebuilt --duration-s "$duration" ${cost:+--cost-usd "$cost"} --team "$TEAM"
           cat factory-out/score.md >> "$GITHUB_STEP_SUMMARY"
           if [ -n "$PR" ]; then gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file factory-out/score.md; fi
       - uses: actions/upload-artifact@v4
