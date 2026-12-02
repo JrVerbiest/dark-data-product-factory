@@ -10,14 +10,10 @@ from __future__ import annotations
 
 import os
 import socket
-import subprocess
 import sys
-import time
-from pathlib import Path
 from urllib.parse import urlparse
 
 URL = os.getenv("PHOENIX_URL", "http://localhost:6006").rstrip("/")
-START = Path(__file__).parent.parent / ".devcontainer" / "start-phoenix.sh"
 _provider = None
 _checked = False
 
@@ -37,16 +33,6 @@ def setup() -> bool:
         except OSError:
             return False
 
-    if not up() and os.getenv("CODESPACES") and START.is_file():
-        # In a codespace Phoenix starts from a VS Code task when the folder opens. If that did not
-        # happen (no VS Code attached, the task was closed), start it here, on its own, and wait for it.
-        print("Phoenix is not running: starting it (about 15 seconds)...", file=sys.stderr)
-        subprocess.Popen(["bash", str(START)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,  # log: /tmp/phoenix.log
-                         start_new_session=True)
-        for _ in range(90):
-            if up():
-                break
-            time.sleep(1)
     if not up():
         # Said once per command, on stderr: a run without Phoenix works, but leaves nothing to click through.
         print(f"Phoenix is not running at {URL}, so this run has no trace there. Start it: make phoenix", file=sys.stderr)
