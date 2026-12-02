@@ -13,6 +13,7 @@ step() {
 
 step "dependencies (Python 3.15)" uv sync --python 3.15 --extra dev
 step "Phoenix" uvx --python 3.13 --from arize-phoenix phoenix --help
+step "data for the SQL editor" .venv/bin/python .devcontainer/data-db.py
 step "opencode" bash -c "curl -fsSL https://opencode.ai/v2/install | bash"
 
 if [ ${#failed[@]} -gt 0 ]; then

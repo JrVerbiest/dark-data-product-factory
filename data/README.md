@@ -2,6 +2,23 @@
 
 One CSV file per table. Every agent gets a fresh copy in `data/` of its workspace.
 
+## Look at the data
+
+In a Codespace the tables are also loaded into a DuckDB database, with the DuckDB extension for VS
+Code on top.
+
+- **Browse:** click the duck icon in the left bar. Under `leuven` you see every table and its
+  columns. Right-click a table for its first rows or a summary per column.
+- **Query:** open [explore.sql](../explore.sql), put the cursor in a statement and press
+  Ctrl+Enter (Cmd+Enter on a Mac). The result opens next to it; click a column header to sort or
+  filter.
+- **One file:** clicking a CSV file in the explorer opens it as a table.
+
+The database is a copy for you to look at. The agents read the CSV files, so a table is
+`data/weer.csv` to them and `weer` to you.
+
+## The tables
+
 | Table | What | Source |
 |---|---|---|
 | `bevolking_2022`, `bevolking_2023`, `bevolking_2024` | Residents per statistical sector on 1 January | **Real**: Statbel, "Bevolking per statistische sector" |

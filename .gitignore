@@ -9,6 +9,8 @@ warehouse/target/
 warehouse/logs/
 warehouse/dbt_packages/
 warehouse/renders/
+# the tables for the SQL editor (.devcontainer/data-db.py)
+leuven.duckdb*
 # agent + benchmark runs
 runs/
 benchmark/results/*

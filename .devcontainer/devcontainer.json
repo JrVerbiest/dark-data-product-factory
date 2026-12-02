@@ -21,7 +21,7 @@
   "remoteEnv": { "PATH": "${containerWorkspaceFolder}/.venv/bin:${containerEnv:PATH}:/home/vscode/.opencode/bin" },
   "forwardPorts": [6006],
   "portsAttributes": { "6006": { "label": "Phoenix", "onAutoForward": "notify" } },
-  // Python 3.15 and the dependencies, the warehouse, Phoenix and opencode.
+  // Python 3.15 and the dependencies, Phoenix, opencode and the database for the SQL editor.
   "postCreateCommand": "bash .devcontainer/setup.sh",
   // Open VS Code only once setup is done, so the tasks in .vscode/tasks.json find everything installed.
   "waitFor": "postCreateCommand",
@@ -31,6 +31,13 @@
         "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
         // Phoenix starts from a task when the folder opens (.vscode/tasks.json): never ask first.
         "task.allowAutomaticTasks": "on",
+        // DuckDB extension: the tables of data/raw, loaded into leuven.duckdb by setup.sh. Read-only,
+        // so a query can't change them. Open explore.sql to start.
+        "duckdb.databases": [
+          { "alias": "leuven", "type": "file", "path": "./leuven.duckdb", "readOnly": true, "attached": true }
+        ],
+        "duckdb.defaultDatabase": "leuven",
+        "duckdb.resultsLocation": "beside",
         // The coding assistant in this course is opencode: hide Copilot Chat and the other
         // built-in AI features, and keep the chat side bar closed.
         "chat.disableAIFeatures": true,
@@ -42,7 +49,8 @@
         "ms-python.python",
         "charliermarsh.ruff",
         "redhat.vscode-yaml",
-        "sst-dev.opencode"
+        "sst-dev.opencode",
+        "chuckjonas.duckdb"
       ]
     }
   }
