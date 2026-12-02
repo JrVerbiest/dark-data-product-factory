@@ -86,3 +86,24 @@ Add a folder with an `agent.py` and list it in `agents/line.yaml`:
   back to implement.
 
 A station costs money and minutes on every run. Add one when the benchmark says it pays off.
+
+## Other agents worth trying
+
+On the line, where they count in the final:
+
+- A second checker that recomputes one answer by another route, or only runs `dbt build` and
+  reports the tests that fail. It can catch what review misses, and the second kind needs no model.
+- An explorer before implement that writes down what it found in the data (gaps in a counter, a
+  code that changed between years), so implement doesn't have to find it again.
+
+Off the line, as help for your team. These never run in the final, so they cost nothing there:
+
+- A trace reader. After every benchmark run, or on a schedule, it reads the `trace.jsonl` of the
+  runs that lost points (or the same traces in Phoenix) and proposes one change to an agent's
+  instructions. You decide whether to try it, and the benchmark decides whether it stays.
+- A case writer that takes one rule from your notes and drafts a benchmark case for it. Check the
+  number yourself before you trust the case.
+- A note taker that turns an interview transcript into the rules file your skill is built from.
+
+opencode can play all three if you give it a prompt file per job. The rule about a human in the
+loop is only about the final: what you build with before the freeze is up to you.
