@@ -12,6 +12,8 @@ Each station's README shows what it reads and writes: [intake](intake/README.md)
 
 Start with one agent, the one that loses the most points, and change it where it is.
 
+![One round: write a case, score the agent, read the trace, change one thing, score again and compare](../docs/loop.svg)
+
 1. **Benchmark.** Add a case of your own in `benchmark/cases/<station>/`, then score the agent as
    it is: `factory bench run implement --label baseline --repeats 3`
 2. **Traces.** Open the runs that lost points in Phoenix until you know what went wrong.
@@ -129,13 +131,22 @@ came back.
    and go to http://localhost:6006.
 2. **Open the project `factory`.** Every run you start ends up here.
 3. **Find your run under *Sessions*.** One session is one `factory bench run` or one `factory line`,
-   named like its folder under `runs/` (for example `bench-<time>-intake-rules`). Inside it there's
-   one trace per agent run. The metadata of a trace has the `case` and `repeat` (benchmark) or the
-   `stage` and `round` (line), so you can tell them apart.
+   named like its folder under `runs/` (for example `bench-<time>-intake-rules`). Click it to get
+   its traces, one per agent run.
+
+   ![The Sessions tab of the factory project, with one benchmark run as a session](../docs/img/phoenix-sessions.png)
+
 4. **Open a trace of a case that lost points.** `factory bench report intake` tells you which
-   cases those are. The trace is a tree: the agent on top, below it the model calls and tool
-   calls in the order they happened. Click a model call to read what the model was sent and what it
-   answered. Click a tool call to see its arguments and its result.
+   cases those are. On the left you get every step in the order it happened: the calls to the
+   model are named `OpenRouter.ainvoke`, the tool calls have the tool's name (`run_sql`, `shell`,
+   `read_file`). Click a step to read on the right what went in and what came out. The top one,
+   `Agent.arun`, shows the task and the final answer. Scroll down there to *Metadata* to see which
+   `case` and `repeat` (benchmark) or `stage` and `round` (line) this trace is.
+
+   ![An open trace: the steps of one intake run on the left, the input of the selected step on the right](../docs/img/phoenix-trace.png)
+
+   Phoenix shows a cost of $0, because it doesn't know the prices. The real cost is in the
+   benchmark output and in `summary.json`.
 5. **Look for the first step that goes wrong.** These are the usual ones:
    - The model never saw the rule. It isn't in the instructions or in a skill it loaded.
    - It saw the rule and ignored it. Say it more plainly, or move it into a tool or a dbt model.

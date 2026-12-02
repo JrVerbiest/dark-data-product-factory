@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 936 250" font-family="'DM Sans', Arial, sans-serif" role="img" aria-label="One round: write a case, score the agent, read the trace, change one thing, score again and compare. Better: commit. Not better: discard. Then the next rule.">
+  <!-- One round on an agent. Same look as docs/line.svg. -->
+  <style>
+    text { font-size: 13px; fill: #080635; }
+    .cap { font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.14em; fill: #543edc; }
+    .box { fill: #080635; }
+    .box-cap { font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.14em; fill: #b3a7f2; }
+    .box-t { fill: #fff; font-size: 15px; font-weight: 700; }
+    .cmd { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; fill: #543edc; }
+    .line { stroke: #080635; stroke-width: 1.2; fill: none; }
+    .soft { stroke: #543edc; stroke-width: 1; fill: none; stroke-dasharray: 3 3; }
+    .out rect { fill: #fff; stroke: #543edc; stroke-width: 1.2; }
+  </style>
+  <rect x="-20" y="0" width="936" height="250" fill="#fff"/>
+  <defs>
+    <marker id="l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#080635"/></marker>
+    <marker id="ls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#543edc"/></marker>
+  </defs>
+  <rect class="box" x="0" y="80" width="156" height="60" rx="3"/>
+  <text class="box-cap" x="12" y="102">1 · CASE</text>
+  <text class="box-t" x="12" y="124">write a case</text>
+  <text class="cmd" x="78" y="160" text-anchor="middle">bench check</text>
+  <path class="line" d="M156 110 H176" marker-end="url(#l)"/>
+  <rect class="box" x="180" y="80" width="156" height="60" rx="3"/>
+  <text class="box-cap" x="192" y="102">2 · SCORE</text>
+  <text class="box-t" x="192" y="124">the agent as it is</text>
+  <text class="cmd" x="258" y="160" text-anchor="middle">bench run --label baseline</text>
+  <path class="line" d="M336 110 H356" marker-end="url(#l)"/>
+  <rect class="box" x="360" y="80" width="156" height="60" rx="3"/>
+  <text class="box-cap" x="372" y="102">3 · TRACE</text>
+  <text class="box-t" x="372" y="124">what went wrong?</text>
+  <text class="cmd" x="438" y="160" text-anchor="middle">Phoenix, port 6006</text>
+  <path class="line" d="M516 110 H536" marker-end="url(#l)"/>
+  <rect class="box" x="540" y="80" width="156" height="60" rx="3"/>
+  <text class="box-cap" x="552" y="102">4 · CHANGE</text>
+  <text class="box-t" x="552" y="124">one thing</text>
+  <text class="cmd" x="618" y="160" text-anchor="middle">instructions, skill, tool</text>
+  <path class="line" d="M696 110 H716" marker-end="url(#l)"/>
+  <rect class="box" x="720" y="80" width="156" height="60" rx="3"/>
+  <text class="box-cap" x="732" y="102">5 · COMPARE</text>
+  <text class="box-t" x="732" y="124">score again</text>
+  <text class="cmd" x="798" y="160" text-anchor="middle">bench run, bench compare</text>
+  <path class="soft" d="M798 80 C 798 20, 78 20, 78 76" marker-end="url(#ls)"/>
+  <text class="cap" x="438" y="28" text-anchor="middle">NEXT RULE</text>
+  <path class="line" d="M798 168 V186" marker-end="url(#l)"/>
+  <g class="out"><rect x="530" y="190" width="346" height="40" rx="3"/></g>
+  <text x="542" y="215"><tspan font-weight="700">better:</tspan> commit   ·   <tspan font-weight="700">not better:</tspan> discard the change</text>
+</svg>

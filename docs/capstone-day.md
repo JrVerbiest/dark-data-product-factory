@@ -12,6 +12,8 @@ Each team forks the repository and owns `agents/` and `benchmark/cases/` in its 
 
 Take one agent through this loop before you touch the next:
 
+![One round: write a case, score the agent, read the trace, change one thing, score again and compare](loop.svg)
+
 1. Write a few benchmark cases for the agent and score it as it is.
 2. Read the traces of the cases that lost points until you know what went wrong.
 3. Change one thing in its context: the instructions, a skill or a tool.
