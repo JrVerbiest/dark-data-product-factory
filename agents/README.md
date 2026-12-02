@@ -104,6 +104,14 @@ Off the line, as help for your team. These never run in the final, so they cost 
 - A case writer that takes one rule from your notes and drafts a benchmark case for it. Check the
   number yourself before you trust the case.
 - A note taker that turns an interview transcript into the rules file your skill is built from.
+- A mutation tester for your dbt project. It plants one small bug at a time in a model (a
+  `LEFT JOIN` becomes an `INNER JOIN`, `sum` becomes `avg`, a `WHERE` loses a condition), runs
+  `dbt build`, and lists the bugs no test noticed. The governance score counts how many columns
+  have a test; this tells you whether those tests would catch a wrong rule.
+  [dbt-saboteur](https://github.com/johnmikel/dbt-saboteur) does it, but it's a young Go tool that
+  isn't installed here (`go install github.com/johnmikel/dbt-saboteur@latest`) and won't be in the
+  final. A home-made one is a short script: change one thing in a copy of a model, build, see
+  whether a test fails, put it back.
 
 opencode can play all three if you give it a prompt file per job. The rule about a human in the
 loop is only about the final: what you build with before the freeze is up to you.
