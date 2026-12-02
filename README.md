@@ -24,7 +24,7 @@ returns its questions.
 All of this already runs. It also scores about 25 out of 100 on the question above, because the
 agents don't know how the city counts: which hours of a counter are valid, what a working day is,
 when a day counts as rainy. Those rules are in the heads of the city's people, who you'll hear in
-six short interview videos. Your job is to get them into the agents.
+[six short interview videos](https://drive.google.com/drive/folders/1leBGKSYqUAYjqGTjc4boun9yTOA5HH-t). Your job is to get them into the agents.
 
 When the capstone ends, every team's factory gets a request nobody has seen. Right answers are 70
 of the 100 points. The rest is for cost and speed, for your own benchmark cases, and for
