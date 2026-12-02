@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Runs from the "Phoenix" task in .vscode/tasks.json when the folder opens, in the foreground of
 # that terminal: every agent run becomes a trace at http://localhost:6006. (Started in the
-# background from postStartCommand, Codespaces kills it.) Also `make phoenix` on a laptop.
+# background from postStartCommand, Codespaces kills it: tried again 2026-12-02.) If the task did
+# not run, the factory starts this script itself (factory/phoenix.py). Also `make phoenix` on a laptop.
 if curl -fs -o /dev/null http://localhost:6006; then
   echo "Phoenix is already running at http://localhost:6006."
   exit 0
