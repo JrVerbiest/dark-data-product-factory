@@ -29,9 +29,9 @@ If input/feedback.md exists, a reviewer sent your previous answers back: fix eve
 #         return "\n".join(shape_problems(load(workspace / "output" / "answers.json"), template(issue))) or "OK"
 #     return check_answers
 
-# An MCP server, e.g. one you write that serves the city's definitions:
+# An MCP server, e.g. Context7 for the current dbt and DuckDB documentation:
 # from agno.tools.mcp import MCPTools
-# metrics = MCPTools(command=f"python {HERE / 'metrics_server.py'}")
+# docs = MCPTools(url="https://mcp.context7.com/mcp", transport="streamable-http")
 
 
 def build(workspace):
@@ -41,7 +41,7 @@ def build(workspace):
         # before answering (is every day counted once? do the totals add up?).
         instructions=(HERE / "instructions.md").read_text(),
         # skills=[HERE / "skills" / "leuven-data"],    # a folder with a SKILL.md (name + description on top)
-        # tools=[check_answers_tool(workspace), metrics],  # functions, Agno toolkits or MCP servers
+        # tools=[check_answers_tool(workspace), docs],     # functions, Agno toolkits or MCP servers
         # effort="low",                                  # let the model reason first: low, medium or high
         # max_tool_calls=40,                             # the run stops after this many tool calls
     )

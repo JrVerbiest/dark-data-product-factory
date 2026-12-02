@@ -265,7 +265,7 @@ Fork the repository: your team owns the whole line, and every station already wo
 
 [click] Read the traces of the cases that lost points: what went wrong, and why?
 
-[click] Change one thing in its context: the prompt, a skill with the city's rules, a tool or an MCP server. Run the benchmark again. Better: keep the change. Worse: undo it. Then the next round, until the first half ends.
+[click] Change one thing in its context: the prompt, a skill with the city's rules or a tool. Run the benchmark again. Better: keep the change. Worse: undo it. Then the next round, until the first half ends.
 
 [click] After that, take the same loop to as many other agents of the line as you want. Pick by where the points are lost, or add an agent of your own. Then freeze your fork; the final runs at the end of the capstone.
 -->

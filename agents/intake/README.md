@@ -16,12 +16,7 @@ get from you. If the spec doesn't name a rule, implement won't apply it.
    uses for it. Implement and review can load the same folder.
 3. **A tool.** `list_tables` in `agent.py` shows the data in one call. A tool that returns the
    columns and a few rows of one table saves turns too.
-4. **Retrieval (RAG).** Many notes? Keep them as files and give the agent a search tool (grep over
-   your notes folder) instead of pasting everything into the instructions. A vector store needs a
-   package the final doesn't install, so keep it to files and plain search.
-5. **An MCP server** that answers "what does the city mean by X?" from your notes. Same knowledge
-   as a skill, but every station can call it. See `agents/implement/agent.py`.
-6. **Reasoning** (`effort="low"`). Helps when a question has several traps at once. Costs tokens.
+4. **Reasoning** (`effort="low"`). Helps when a question has several traps at once. Costs tokens.
 
 **Challenge.** Intake reads the data on every run to find out which tables and columns exist, and
 writes each rule out again in the spec. Get it to a spec in two or three turns: it names

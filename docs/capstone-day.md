@@ -14,7 +14,7 @@ Take one agent through this loop before you touch the next:
 
 1. Write a few benchmark cases for the agent and score it as it is.
 2. Read the traces of the cases that lost points until you know what went wrong.
-3. Change one thing in its context: the instructions, a skill, a tool or an MCP server.
+3. Change one thing in its context: the instructions, a skill or a tool.
 4. Run the benchmark again. Keep the change if the score went up, and undo it if it didn't.
 
 The whole team starts on the same agent, so that everyone has been round the loop once. After that
@@ -40,8 +40,8 @@ start with `Factory:`).
 4. **Give the agent the rules.** Open `agents/intake/instructions.md` and add your sentences at the
    bottom. It is a plain text file: no code.
 5. **Score again**: `factory bench run intake --repeats 3 --label rules`, then `factory bench compare intake`.
-   Higher: keep it. Lower: read the trace of a case that lost points in Phoenix (the *Ports* tab,
-   port 6006) and change the sentence.
+   Higher: keep it. Lower: read the trace of a case that lost points in Phoenix and change the
+   sentence. [Reading a trace](../agents/README.md#reading-a-trace-in-phoenix) shows you how.
 6. **Write a case.** Copy `benchmark/cases/line/line-01-gemeentestraat.yaml`, change the id, the
    question and the number, and check it: `factory bench check benchmark/cases/line/<your file>`.
    For the number you need one SQL query: ask opencode (Ctrl+Esc) to write it, then check a few
@@ -127,7 +127,8 @@ Ties: lower cost, then shorter duration.
 ### Notes
 
 **Traces.** Every run writes `trace.jsonl` and `summary.json` under `runs/`. With Phoenix running,
-which is automatic in a Codespace, every run is also a trace at http://localhost:6006.
+which is automatic in a Codespace, every run is also a trace there.
+[Reading a trace](../agents/README.md#reading-a-trace-in-phoenix) shows how to open one.
 
 **Context.** A skill or a tool that doesn't change the score, the cost or the turns is still in
 the prompt, and you pay for it on every run.

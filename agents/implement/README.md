@@ -17,9 +17,9 @@ applied, or a messy file read the wrong way.
    request. Cheap, and a wrong shape scores 0.
 4. **Shared definitions.** Write residents, neighbourhood, working day, occupancy and the other
    definitions once, as SQL views or Python functions in a skill, so every answer uses the same rule.
-5. **An MCP server with the definitions as tools** (`working_days(...)`, `residents(...)`). The
-   agent calls them instead of rewriting the rule each time. Only the installed packages work in
-   the final (`mcp`, `duckdb`, `pandas`).
+5. **Documentation through MCP.** If the traces show the agent guessing at dbt or DuckDB syntax,
+   the Context7 MCP server gives it the current documentation. The example is in `agent.py`. It
+   adds tokens to every run, so measure it.
 6. **Reasoning** (`effort="low"`), or a higher `max_tool_calls` if traces stop mid-analysis.
 
 **Challenge.** Every run, the model writes SQL for rules that never change. Put the rules in a dbt

@@ -35,7 +35,7 @@ def build(workspace):
         # or in a skill so implement and review can share them.
         instructions=(HERE / "instructions.md").read_text(),
         # skills=[HERE / "skills" / "leuven-rules"],   # a folder with a SKILL.md (name + description on top)
-        # tools=[list_tables_tool(workspace)],           # functions, Agno toolkits or MCPTools(command="...")
+        # tools=[list_tables_tool(workspace)],           # functions or Agno toolkits
         # effort="low",                                  # let the model reason first: low, medium or high
         # max_tool_calls=40,                             # the run stops after this many tool calls
     )

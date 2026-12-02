@@ -14,15 +14,41 @@ Start with one agent, the one that loses the most points, and change it where it
 
 1. **Benchmark.** Add a case of your own in `benchmark/cases/<station>/`, then score the agent as
    it is: `factory bench run implement --label baseline --repeats 3`
-2. **Traces.** Open the runs that lost points in Phoenix (http://localhost:6006), or read
-   `runs/bench-…/<case>-r<n>/trace.jsonl`, until you know what went wrong.
-3. **Context.** Change one thing: the instructions, a skill, a tool, an MCP server.
+2. **Traces.** Open the runs that lost points in Phoenix until you know what went wrong.
+   [Reading a trace](#reading-a-trace-in-phoenix) says how.
+3. **Context.** Change one thing: the instructions, a skill or a tool.
 4. **Repeat.** Run the benchmark again with a new label (`--label rules`), then
    `factory bench compare implement` puts the last two runs side by side and says, case by case,
    whether the difference is more than noise. Commit the change if the score went up. If it didn't, throw
    it away: *Discard Changes* in the Source Control panel, or `git restore agents/implement`.
 
 When the agent stops improving, take the next one.
+
+## Reading a trace in Phoenix
+
+A trace is everything one agent did in one run: each call to the model, each tool call, and what
+came back.
+
+1. **Open Phoenix.** In a Codespace, open the *Ports* tab (next to *Terminal*), find the row
+   *Phoenix (6006)* and click the globe icon. On a laptop, run `make phoenix` in a second terminal
+   and go to http://localhost:6006.
+2. **Open the project `factory`.** Every run you start ends up here.
+3. **Find your run under *Sessions*.** One session is one `factory bench run` or one `factory line`,
+   named like its folder under `runs/` (for example `bench-<time>-intake-rules`). Inside it there's
+   one trace per agent run. The metadata of a trace has the `case` and `repeat` (benchmark) or the
+   `stage` and `round` (line), so you can tell them apart.
+4. **Open a trace of a case that lost points.** `factory bench report intake` tells you which
+   cases those are. The trace is a tree: the agent on top, below it the model calls and tool
+   calls in the order they happened. Click a model call to read what the model was sent and what it
+   answered. Click a tool call to see its arguments and its result.
+5. **Look for the first step that goes wrong.** These are the usual ones:
+   - The model never saw the rule. It isn't in the instructions or in a skill it loaded.
+   - It saw the rule and ignored it. Say it more plainly, or move it into a tool or a dbt model.
+   - Many tool calls go to finding out what the tables look like. Put that in a skill or a tool.
+   - The run stops halfway. It hit `max_tool_calls`.
+
+The same trace is in `runs/<run>/<case>-r<n>/trace.jsonl` if Phoenix isn't running, and
+`summary.json` next to it has the grades, the cost and the number of turns.
 
 ## What an agent is
 
@@ -45,7 +71,7 @@ def build(workspace):
 ```
 
 Each `agent.py` has the levers in it, commented out: a skill, a tool (with a working example for
-that station), an MCP server, reasoning. Uncomment one, run the benchmark, keep it if
+that station), reasoning. Uncomment one, run the benchmark, keep it if
 the score goes up.
 
 The base agent can read and write files, run shell commands (Python with duckdb and pandas) and
@@ -57,15 +83,16 @@ base_agent(
     workspace,
     instructions="...",                       # more context: the city's rules, a checklist, examples
     skills=[HERE / "skills" / "leuven"],    # folders with a SKILL.md, loaded when the agent needs them
-    tools=[my_function, MCPTools(command="...")],  # Python functions, Agno toolkits, an MCP server
+    tools=[my_function],                      # Python functions, Agno toolkits, an MCP server
     effort="low",                             # reasoning before answering: low, medium or high
     max_tool_calls=40,
 )
 ```
 
 - **A skill** is a folder with a `SKILL.md` that starts with `name` and `description` front matter.
-- **An MCP server:** `from agno.tools.mcp import MCPTools`, then `MCPTools(command="python server.py")`
-  in `tools`. Agno starts and stops it for each run.
+- **An MCP server** also goes in `tools`. It's worth it for something that already exists as a
+  server, like documentation; `agents/implement/agent.py` has an example. For the city's rules a
+  skill or a Python function does the same with less to run.
 - **Reasoning** shows up in the traces (Phoenix and `trace.jsonl`), and costs tokens.
 - You can also build the Agno agent yourself in `build()`: the runner only needs `.arun(TASK)`.
 

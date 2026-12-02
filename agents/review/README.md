@@ -14,7 +14,7 @@ A review that sends good answers back costs a round for nothing.
 2. **Checks it can run**, like data tests: every day counted once, totals that add up, local time
    not UTC, no hours outside the window. Run them with the shell, not by reading.
 3. **Recompute one answer a different way** and compare. A big difference is a finding.
-4. **The city's rules** from the same skill or MCP server as intake and implement, so review
+4. **The city's rules** from the same skill as intake and implement, so review
    checks against the same definitions.
 5. **A second checker station** (`agents/line.yaml`) for one kind of mistake, if the benchmark
    says it is worth the cost.
