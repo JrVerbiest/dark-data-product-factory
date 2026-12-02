@@ -126,9 +126,10 @@ Then the next rule. The ones that matter aren't in the repository: they're in th
 A trace is everything one agent did in one run: each call to the model, each tool call, and what
 came back.
 
-1. **Open Phoenix.** In a Codespace, open the *Ports* tab (next to *Terminal*), find the row
-   *Phoenix (6006)* and click the globe icon. On a laptop, run `make phoenix` in a second terminal
-   and go to http://localhost:6006.
+1. **Open Phoenix.** In a Codespace it's already running: it starts in its own terminal when the
+   Codespace opens. Open the *Ports* tab (next to *Terminal*), find the row *Phoenix (6006)* and
+   click the globe icon. If the row isn't there, run `make phoenix` in a new terminal. On a laptop,
+   run `make phoenix` in a second terminal and go to http://localhost:6006.
 2. **Open the project `factory`.** Every run you start ends up here.
 3. **Find your run under *Sessions*.** One session is one `factory bench run` or one `factory line`,
    named like its folder under `runs/` (for example `bench-<time>-intake-rules`). Click it to get
