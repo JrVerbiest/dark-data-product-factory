@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import socket
+import sys
 from urllib.parse import urlparse
 
 URL = os.getenv("PHOENIX_URL", "http://localhost:6006").rstrip("/")
@@ -27,6 +28,8 @@ def setup() -> bool:
     try:
         socket.create_connection((url.hostname, url.port or 80), timeout=0.5).close()
     except OSError:
+        # Said once per command, on stderr: a run without Phoenix works, but leaves nothing to click through.
+        print(f"Phoenix is not running at {URL}, so this run has no trace there. Start it: make phoenix", file=sys.stderr)
         return False
     from openinference.instrumentation.agno import AgnoInstrumentor
     from phoenix.otel import register

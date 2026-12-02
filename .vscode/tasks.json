@@ -1,6 +1,7 @@
 {
   "version": "2.0.0",
-  // These run when the folder opens, once you allow automatic tasks: VS Code asks the first time.
+  // "Terminal" and "Phoenix" run when the folder opens. The devcontainer allows that
+  // (task.allowAutomaticTasks); outside it VS Code asks the first time.
   // opencode doesn't start from here: press Ctrl+Esc to open it next to the editor.
   "inputs": [
     { "id": "station", "type": "pickString", "description": "Which station?", "options": ["intake", "implement", "review", "line"] },

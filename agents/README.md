@@ -128,7 +128,8 @@ came back.
 
 1. **Open Phoenix.** In a Codespace it's already running: it starts in its own terminal when the
    Codespace opens. Open the *Ports* tab (next to *Terminal*), find the row *Phoenix (6006)* and
-   click the globe icon. If the row isn't there, run `make phoenix` in a new terminal. On a laptop,
+   click the globe icon. If the page gives a 502, Phoenix isn't running: run `make phoenix` in a new
+   terminal, wait until it prints its address, and reload. On a laptop,
    run `make phoenix` in a second terminal and go to http://localhost:6006.
 2. **Open the project `factory`.** Every run you start ends up here.
 3. **Find your run under *Sessions*.** One session is one `factory bench run` or one `factory line`,
