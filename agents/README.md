@@ -24,6 +24,101 @@ Start with one agent, the one that loses the most points, and change it where it
 
 When the agent stops improving, take the next one.
 
+## One round, start to finish
+
+Here is one round on intake, with a rule that's already public: the parking example in
+`benchmark/products/parkeren/spec.json` says a parking is full at 95% occupancy or more. Does
+intake know that for another parking? It takes about ten minutes and a few cents.
+
+**1. Write a case.** A request, and what the spec has to say about it. Two files:
+
+`benchmark/cases/intake/heilig-hart/issue.md`
+
+````markdown
+---
+title: "Staat de Heilig Hart vaak vol?"
+requested_by: An, werkt in het ziekenhuis
+---
+
+Ik parkeer elke dag in de Heilig Hart. Collega's zeggen dat die altijd vol staat. Klopt dat?
+
+## Questions
+
+- **Q1** Hoeveel uren stond de Heilig Hart vol in 2025?
+
+## Answers
+
+```json
+{"Q1": 0}
+```
+````
+
+`benchmark/cases/intake/intake-06-heilig-hart.yaml`
+
+```yaml
+id: intake-06-heilig-hart
+stage: intake
+description: Full is 95% or more, on another parking than the practice request.
+input:
+  issue: heilig-hart/issue.md
+expected:
+  status: ready
+  questions: [Q1]
+  mentions:
+    - {id: full, any: ["95%", "0.95", "95 %"]}
+```
+
+**2. Check the case, then score the agent on it.**
+
+```bash
+factory bench check benchmark/cases/intake/intake-06-heilig-hart.yaml
+factory bench run intake --case intake-06 --repeats 3 --label baseline
+```
+
+The check has to say `valid`. The run prints the score and, below the table, every grade that
+lost points:
+
+```
+│ intake-06-heilig-hart │ 0.750 │ 0.000   │ 3    │
+  intake-06-heilig-hart        full               0.00  mentions one of ['95%', '0.95', '95 %']
+intake · baseline · score 0.750 · $0.02 · 7.7 turns/run · 23.7s/run
+```
+
+All three runs lost the `full` grade: the spec never mentions 95%.
+
+**3. Look at what the agent did.** Open Phoenix, project `factory`, tab *Sessions*, and the session
+`bench-<time>-intake-baseline`. Open one of its three traces. In the first model call you can read
+the instructions the agent got, and they say nothing about when a parking is full. In its last
+call it writes the spec with "full" as zero free places. So the model never saw the rule.
+([Reading a trace](#reading-a-trace-in-phoenix) has the clicks.)
+
+**4. Change one thing.** Add the rule at the bottom of `agents/intake/instructions.md`:
+
+```
+The city's rules:
+- A parking is full when its occupancy is 95% or more, not only at 100%.
+```
+
+**5. Score again and compare.**
+
+```bash
+factory bench run intake --case intake-06 --repeats 3 --label rules
+factory bench compare intake
+```
+
+```
+│ intake-06-heilig-hart │ 0.75 ± 0.00 (3x)      │ 1.00 ± 0.00 (3x)    │ better │
+     score: 0.750 -> 1.000 (the 1 cases both runs have)
+```
+
+`better` without a question mark means the difference is more than the spread of the repeats.
+
+**6. Keep it or throw it away.** Better: commit the case and the change. Not better: discard the
+change, keep the case, and try something else. Before you move on, run all the intake cases once
+(`factory bench run intake --repeats 3`) to see that the new rule didn't break another case.
+
+Then the next rule. The ones that matter aren't in the repository: they're in the videos.
+
 ## Reading a trace in Phoenix
 
 A trace is everything one agent did in one run: each call to the model, each tool call, and what
