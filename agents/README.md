@@ -109,8 +109,8 @@ Off the line, as help for your team. These never run in the final, so they cost 
   `dbt build`, and lists the bugs no test noticed. The governance score counts how many columns
   have a test; this tells you whether those tests would catch a wrong rule.
   [dbt-saboteur](https://github.com/johnmikel/dbt-saboteur) does it, but it's a young Go tool that
-  isn't installed here (`go install github.com/johnmikel/dbt-saboteur@latest`) and won't be in the
-  final. A home-made one is a short script: change one thing in a copy of a model, build, see
+  isn't installed, and it won't be in the final. The Codespace has Go, so
+  `go install github.com/johnmikel/dbt-saboteur@latest` gets it. A home-made one is a short script: change one thing in a copy of a model, build, see
   whether a test fails, put it back.
 
 opencode can play all three if you give it a prompt file per job. The rule about a human in the

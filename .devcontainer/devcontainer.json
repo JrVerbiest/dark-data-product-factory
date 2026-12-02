@@ -3,7 +3,8 @@
   "image": "mcr.microsoft.com/devcontainers/python:3.14-bookworm",
   "features": {
     "ghcr.io/va-h/devcontainers-features/uv:1": {},
-    "ghcr.io/devcontainers/features/github-cli:1": {}
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/go:1": {}
   },
   "hostRequirements": { "cpus": 4 },
   // Codespaces asks for this when the codespace is created. The factory sends every agent to
