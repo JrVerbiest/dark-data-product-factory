@@ -35,7 +35,7 @@ start with `Factory:`).
 1. **Open a Codespace** on your fork (the green *Code* button, tab *Codespaces*) and wait for
    `Setup done.` in the terminal.
 2. **Score the baseline.** Type `factory bench run intake --repeats 3`. Write the score down.
-3. **Watch one video** with a table from `data/raw/` open next to it. Every time someone says "we
+3. **Watch one [video](https://drive.google.com/drive/folders/1leBGKSYqUAYjqGTjc4boun9yTOA5HH-t)** with a table from `data/raw/` open next to it. Every time someone says "we
    count it like this", write the rule down in a sentence of your own.
 4. **Give the agent the rules.** Open `agents/intake/instructions.md` and add your sentences at the
    bottom. It is a plain text file: no code.
@@ -117,7 +117,7 @@ Ties: lower cost, then shorter duration.
 
 | When | Block | You do |
 |---|---|---|
-| Start | **Kick-off** | Fork and open a Codespace. Demo of the line. You get the link to the six interview videos ([interviews.md](interviews.md) has who is who). |
+| Start | **Kick-off** | Fork and open a Codespace. Demo of the line. The six interview videos are [here](https://drive.google.com/drive/folders/1leBGKSYqUAYjqGTjc4boun9yTOA5HH-t), and [interviews.md](interviews.md) has who is who. |
 | First half | **One agent, the whole loop** | Pick the agent with the most points to win. Benchmark, traces, context, repeat. |
 | Second half | **More agents** | The same loop on other agents, or a new station. Now and then, run the whole line on a practice request and score it. |
 | End | **Freeze** | Open a pull request from your fork to the organisers' repository. Title: your team name in capitals. Its head commit is what runs. |

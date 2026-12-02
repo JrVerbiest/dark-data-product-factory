@@ -1,7 +1,7 @@
 # Stakeholder interviews
 
-Last week you interviewed four people who know how Leuven's data is counted. The videos are handed out at the kick-off: one
-story per video, six in all (Bram tells three). The slides build up with the story, and the detail is in what people say.
+Last week you interviewed four people who know how Leuven's data is counted. [The videos are here](https://drive.google.com/drive/folders/1leBGKSYqUAYjqGTjc4boun9yTOA5HH-t): one
+story per video, six in all (Bram tells three), about twelve minutes together. The slides build up with the story, and the detail is in what people say.
 None of it is written down anywhere in the data: the data shows *what* happened, not how the city counts it.
 
 Your agents don't watch videos. If you want your factory to know what was said, you have to put it
