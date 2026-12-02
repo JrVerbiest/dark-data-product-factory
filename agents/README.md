@@ -3,6 +3,11 @@
 One folder per station. `agents/line.yaml` lists the stations the line runs and how many rework
 rounds it allows. The final runs this folder from your fork.
 
+![The line: a request goes through intake, implement and review, with a rework loop from review back to implement](../docs/line.svg)
+
+Each station's README shows what it reads and writes: [intake](intake/README.md),
+[implement](implement/README.md), [review](review/README.md).
+
 ## How to work
 
 Start with one agent, the one that loses the most points, and change it where it is.

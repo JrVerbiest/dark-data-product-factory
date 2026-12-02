@@ -3,7 +3,7 @@
 Checks the answers and the code that produced them. Sends them back with findings when an answer is
 wrong.
 
-**In** `input/spec.json`, `output/answers.json`, `output/analysis.*` **Out** `output/review.json`
+![Review reads the spec, the answers and the code, and writes output/review.json: approve, or request_changes with findings that go back to implement](io.svg)
 
 Review only pays off when it catches a real mistake and implement can fix it in the rework round.
 A review that sends good answers back costs a round for nothing.

@@ -2,8 +2,7 @@
 
 Answers the questions of the spec from the data, and keeps the code that did it.
 
-**In** `input/spec.json`, `data/*.csv` (in rework also `input/feedback.md`)
-**Out** `output/answers.json`, `output/analysis.py` or `.sql`
+![Implement reads input/spec.json, the CSV files and, in rework, input/feedback.md, and writes output/answers.json and the code that made it](io.svg)
 
 Most points are here: the answers are 70 of the 100. Most lost points are a rule that wasn't
 applied, or a messy file read the wrong way.

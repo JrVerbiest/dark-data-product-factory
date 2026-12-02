@@ -3,7 +3,7 @@
 Turns the request into a spec: for each question, how to compute the answer. Says so when the data
 can't answer it.
 
-**In** `input/issue.md` **Out** `output/spec.json`
+![Intake reads input/issue.md and writes output/spec.json: ready with a definition per question, or infeasible with a reason](io.svg)
 
 The intake knows nothing about Leuven. Everything the city's people say in the videos, it has to
 get from you. If the spec doesn't name a rule, implement won't apply it.
