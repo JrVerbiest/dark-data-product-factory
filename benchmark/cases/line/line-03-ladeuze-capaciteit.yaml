@@ -1,0 +1,8 @@
+id: line-03-ladeuze-capaciteit
+stage: line
+question: Hoeveel parkeerplaatsen had parking Ladeuze op 1 april 2025?
+answer: 500. The parkings table says 800, but the capacity was reduced from 1 March to 1 July 2025 (parking_capaciteit has the dated changes).
+tags: [parking]
+grading:
+  type: number
+  value: 500
