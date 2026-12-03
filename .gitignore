@@ -20,3 +20,6 @@ factory-out/
 # final-challenge practice runs 
 submission/
 build/
+.env
+
+data/city.duckdb*
