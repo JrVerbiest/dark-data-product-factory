@@ -24,6 +24,10 @@ Ready models (read output/dbt/models/ and the schema.yml files first; do not rew
   For another window use the macro: `{{ telraam_dag(start_uur, eind_uur) }}` in a new model.
 - parking_uur: reliable parking hours in local time with `bezetting` (1 - free/capacity of that day),
   `is_vol` (>= 95%), `uur`, `weekdag_nr` (0 = Sunday ... 6 = Saturday). Stuck-sensor hours are dropped.
+  An average over a window is `avg(bezetting)` over all rows of parking_uur in that window (filter on
+  `parking`, `datum`, `weekdag_nr`, `uur`). A missing or dropped hour is simply absent: do not drop the
+  rest of its day, and do not average per day first. The "only days with every hour" rule is for
+  Telraam only. Hours counted as full: `count(*) filter (where is_vol)`.
 - inwoners_sector: residents per sector and year (`jaar` 2022-2024) = Statbel + student rooms, with
   `oppervlakte_km2` and `is_buurt` (false for ZZZZ). City total: sum over all sectors of a year.
   Sector names carry the district first (e.g. "LEUVEN NAAMSESTRAAT-NOORD"): match with ilike '%...%'.

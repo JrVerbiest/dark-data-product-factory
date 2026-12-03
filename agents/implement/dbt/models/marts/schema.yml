@@ -51,7 +51,7 @@ models:
         description: "Cars in the window."
         data_tests: [not_null]
   - name: parking_uur
-    description: "Reliable parking hours in local time with occupancy = 1 - free/capacity of that day, full at 95% or more. Hours of a stuck sensor (value unchanged more than 6 hours) are dropped."
+    description: "Reliable parking hours in local time with occupancy = 1 - free/capacity of that day, full at 95% or more. Hours of a stuck sensor (value unchanged more than 6 hours) are dropped. An average over a window is the mean over all remaining hours; a missing hour is left out without dropping the rest of its day."
     columns:
       - name: parking
         description: "Parking name."

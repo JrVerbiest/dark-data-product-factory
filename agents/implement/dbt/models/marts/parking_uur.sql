@@ -3,6 +3,8 @@
 -- Full = occupancy of 95% or more.
 -- Stuck sensor: a value unchanged for more than 6 hours in a row means the feed is dead; every hour of
 -- that stretch is dropped, not just the end.
+-- Averages over a window = avg(bezetting) over all remaining rows. A missing or dropped hour is just
+-- absent: the other hours of that day still count (the "complete day" rule is for Telraam only).
 with basis as (
     select *, tijdstip_lokaal::date as datum from {{ ref('stg_parking') }}
 ),
