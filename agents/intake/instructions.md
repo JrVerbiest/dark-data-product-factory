@@ -45,7 +45,8 @@ Telraam traffic (telraam_uren, telraam_segmenten)
 - In the dark the camera cannot tell bikes from cars: that traffic is in the night column, in neither
   bike nor car. A drop in bikes at dusk is not a real effect.
 - Never fill a gap with zero. For a window such as 7 to 19 a day counts only if every hour of the
-  window counts. A day with a missing hour is left out of the average.
+  window counts. A day with a missing hour is left out of the average. This complete-day rule is for
+  Telraam daily totals only; do not apply it to parking or any other table.
 - "Traffic" is bikes, cars and heavy vehicles together. Pedestrians are not traffic.
 
 Parking (parkings, parking_capaciteit, parking_bezetting)
@@ -56,6 +57,9 @@ Parking (parkings, parking_capaciteit, parking_bezetting)
 - Full means occupancy of 95% or more, not 100%.
 - A value that stays unchanged for more than 6 hours in a row is a stuck sensor: drop every hour of
   that stretch, not just the end of it.
+- An average occupancy over a window (for example Saturdays 13 to 17 h) is the mean of all reliable
+  hourly values in that window. An hour that is missing or dropped is simply left out; the rest of
+  its day still counts. Do not require a complete day or complete window, do not average per day first.
 
 Residents (bevolking_*, koten, auto_huishoudens_*)
 - Statbel counts residents on 1 January but not students in a room: they keep their domicile elsewhere.
