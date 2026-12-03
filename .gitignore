@@ -23,3 +23,5 @@ build/
 .env
 
 data/city.duckdb*
+contract/
+knowledge/
