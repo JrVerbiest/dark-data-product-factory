@@ -72,7 +72,9 @@ the parking rules in full, so you can see what a good spec and a good analysis l
 A case is **valid** when doing nothing scores 0 and the right answer scores 1: `factory bench check`
 tests that, and `pytest` tests it for every case. The final counts your new cases that are valid
 and that the baseline agents don't already pass: a case the untouched baseline gets right tells you
-nothing about your changes.
+nothing about your changes. Such a case can still be worth keeping, a clean control or a request
+the data can't answer for example, because it catches a change that breaks what worked. It just
+doesn't count towards the 10 points.
 
 ## Writing your own cases
 

@@ -37,8 +37,9 @@ start with `Factory:`).
 1. **Open a Codespace** on your fork (the green *Code* button, tab *Codespaces*) and wait for
    `Setup done.` in the terminal.
 2. **Score the baseline.** Type `factory bench run intake --repeats 3`. Write the score down.
-3. **Watch one [video](https://drive.google.com/drive/folders/1leBGKSYqUAYjqGTjc4boun9yTOA5HH-t)** with a table from `data/raw/` open next to it. Every time someone says "we
-   count it like this", write the rule down in a sentence of your own.
+3. **Watch one [video](https://drive.google.com/drive/folders/1leBGKSYqUAYjqGTjc4boun9yTOA5HH-t)** with the data open next to it: open `explore.sql` and press
+   Ctrl+Enter in a query to see a table ([Look at the data](../data/README.md#look-at-the-data)).
+   Every time someone says "we count it like this", write the rule down in a sentence of your own.
 4. **Give the agent the rules.** Open `agents/intake/instructions.md` and add your sentences at the
    bottom. It is a plain text file: no code.
 5. **Score again**: `factory bench run intake --repeats 3 --label rules`, then `factory bench compare intake`.
@@ -46,8 +47,8 @@ start with `Factory:`).
    sentence. [Reading a trace](../agents/README.md#reading-a-trace-in-phoenix) shows you how.
 6. **Write a case.** Copy `benchmark/cases/line/line-01-gemeentestraat.yaml`, change the id, the
    question and the number, and check it: `factory bench check benchmark/cases/line/<your file>`.
-   For the number you need one SQL query: ask opencode (Ctrl+Esc) to write it, then check a few
-   rows yourself.
+   For the number you need one SQL query: ask opencode (Ctrl+Esc) to write it, then run it in
+   `explore.sql` and check a few rows yourself.
 7. **Do the same for implement**, with the same rules in `agents/implement/instructions.md`. Then
    run the whole line: `factory line --issue benchmark/products/fietsers/issue.md` and
    `factory score`, which scores the run you just did.
