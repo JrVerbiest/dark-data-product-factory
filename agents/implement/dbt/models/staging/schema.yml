@@ -75,3 +75,36 @@ models:
       - name: kanaal
         description: "Channel the report came in through."
         data_tests: [not_null]
+  - name: stg_auto_huishoudens
+    description: "Statbel households and cars per statistical sector for 2022 and 2025 in one shape. The 2025 sector codes are redrawn and do not join to 2022."
+    columns:
+      - name: jaar
+        description: "Year of the file: 2022 or 2025."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [2022, 2025]}
+      - name: cd_sector
+        description: "Statistical sector code of that year."
+        data_tests: [not_null]
+      - name: huishoudens
+        description: "Number of households in the sector."
+        data_tests: [not_null]
+      - name: wagens
+        description: "Number of cars in the sector."
+        data_tests: [not_null]
+  - name: stg_voornamen
+    description: "First names of Leuven's residents (Statbel 2026), one row per name and gender. A name can appear for both genders."
+    columns:
+      - name: geslacht
+        description: "man or vrouw, from the file the name came from."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ['man', 'vrouw']}
+      - name: voornaam
+        description: "First name."
+        data_tests: [not_null]
+      - name: frequentie
+        description: "Number of residents with this first name and gender."
+        data_tests: [not_null]

@@ -1,0 +1,13 @@
+id: intake-06-meldingen
+stage: intake
+description: Reports to the city. The city's own crew (wijkploeg) is no resident, one problem reported several times counts once, and days to solve are working days.
+input:
+  issue: products/meldingen/issue.md
+expected:
+  status: ready
+  questions: [Q1, Q2, Q3]
+  mentions:
+    - {id: wijkploeg, any: [wijkploeg]}
+    - {id: duplicates, any: ["3 days", "3 dagen", "three days", duplicate, same categorie]}
+    - {id: working_days, any: [working day, werkdag, holiday, feestdag]}
+    - {id: unsolved, any: [not solved, unsolved, no opgelost_op, niet opgelost, left out]}

@@ -35,6 +35,14 @@ Ready models (read output/dbt/models/ and the schema.yml files first; do not rew
   to >= 500 residents in the first year and without ZZZZ.
 - meldingen_uniek: resident reports, each problem once (no wijkploeg, duplicates within 3 days removed).
 - meldingen_oplostijd: working days to solve per solved report (11 July is not a working day).
+  Both have `gemeld_op`, `categorie`, `cd_sector`, `opgelost_op`: filter on `year(gemeld_op)`. Counting
+  problems or "not solved yet" (`opgelost_op is null`): select from meldingen_uniek. An average time to
+  solve: avg(werkdagen_tot_oplossing) from meldingen_oplostijd, which holds solved reports only.
+- auto_huishoudens_stad: households, cars and cars per household for the whole city, `jaar` 2022 and 2025.
+  The only valid 2022 vs 2025 comparison (the 2025 sector codes do not join to 2022).
+- auto_huishoudens_sector: the same per sector, within one `jaar` only; `is_buurt` is false for ZZZZ.
+- voornamen: first names per `geslacht` (man/vrouw) with `frequentie`, `rang_in_geslacht`, `aandeel_in_geslacht`.
+  voornamen_totaal: men and women added up per `voornaam` (53 names occur in both files), with `rang`.
 
 Steps:
 1. Build the project and read what exists.

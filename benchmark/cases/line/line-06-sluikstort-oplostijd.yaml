@@ -1,0 +1,8 @@
+id: line-06-sluikstort-oplostijd
+stage: line
+question: Hoeveel werkdagen duurde het in 2025 gemiddeld voor een door inwoners gemeld probleem van sluikstort was opgelost?
+answer: 3.3497 working days (489 solved problems). Own crew (wijkploeg) left out, a repeat report within 3 days counts once, the day of reporting does not count, public holidays and 11 July are no working days. Calendar days would give 4.98.
+tags: [meldingen]
+grading:
+  type: number
+  value: 3.3497

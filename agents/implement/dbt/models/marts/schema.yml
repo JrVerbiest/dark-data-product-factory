@@ -98,6 +98,17 @@ models:
       - name: melding_id
         description: "Report key."
         data_tests: [not_null, unique]
+      - name: gemeld_op
+        description: "Day the report came in."
+        data_tests: [not_null]
+      - name: categorie
+        description: "Kind of problem."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ['fietspad', 'graffiti', 'sluikstort', 'verlichting', 'wegdek', 'zwerfvuil']}
+      - name: opgelost_op
+        description: "Day the problem was solved; empty while it is not solved yet (status nieuw or in behandeling)."
       - name: kanaal
         description: "Channel (never wijkploeg here)."
         data_tests:
@@ -111,4 +122,58 @@ models:
         data_tests: [not_null, unique]
       - name: werkdagen_tot_oplossing
         description: "Working days from the day after reporting up to and including the day solved."
+        data_tests: [not_null]
+  - name: auto_huishoudens_sector
+    description: "Households, cars and cars per household per statistical sector within one year (2022 or 2025). Compare sectors inside the same year only: the 2025 codes do not join to 2022. Sector ZZZZ is not a neighbourhood."
+    columns:
+      - name: jaar
+        description: "Year of the file."
+        data_tests: [not_null]
+      - name: cd_sector
+        description: "Statistical sector code of that year."
+        data_tests: [not_null]
+      - name: wagens_per_huishouden
+        description: "Cars divided by households."
+        data_tests: [not_null]
+      - name: is_buurt
+        description: "False for sector ZZZZ (not locatable), which is left out of rankings."
+        data_tests: [not_null]
+  - name: auto_huishoudens_stad
+    description: "Households and cars for the whole city, per year. The only valid 2022 versus 2025 comparison; sector ZZZZ is included."
+    columns:
+      - name: jaar
+        description: "Year of the file."
+        data_tests: [not_null, unique]
+      - name: huishoudens
+        description: "Households in the city."
+        data_tests: [not_null]
+      - name: wagens
+        description: "Cars in the city."
+        data_tests: [not_null]
+      - name: wagens_per_huishouden
+        description: "City cars divided by city households."
+        data_tests: [not_null]
+  - name: voornamen
+    description: "First names per gender with rank and share inside that gender."
+    columns:
+      - name: sleutel
+        description: "Gender and name together: one row per name and gender."
+        data_tests: [not_null, unique]
+      - name: frequentie
+        description: "Number of residents with this name and gender."
+        data_tests: [not_null]
+      - name: rang_in_geslacht
+        description: "Rank by frequency inside the gender (1 = most common)."
+        data_tests: [not_null]
+  - name: voornamen_totaal
+    description: "First names of all residents, men and women added up per name."
+    columns:
+      - name: voornaam
+        description: "First name."
+        data_tests: [not_null, unique]
+      - name: frequentie
+        description: "Residents with this name, men and women together."
+        data_tests: [not_null]
+      - name: rang
+        description: "Rank by total frequency (1 = most common)."
         data_tests: [not_null]

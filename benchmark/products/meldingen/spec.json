@@ -1,0 +1,26 @@
+{
+  "status": "ready",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Hoeveel verschillende problemen werden er in 2025 door inwoners gemeld, per categorie?",
+      "answer_format": "map categorie -> count",
+      "definition": "From meldingen (reports to the city: gemeld_op, categorie, CD_SECTOR, status, opgelost_op, kanaal). Resident reports with gemeld_op in 2025, counted per categorie."
+    },
+    {
+      "id": "Q2",
+      "question": "Hoeveel werkdagen duurde het in 2025 gemiddeld voor een gemeld probleem was opgelost, per categorie?",
+      "answer_format": "map categorie -> average working days",
+      "definition": "From meldingen (reports to the city: gemeld_op, categorie, CD_SECTOR, status, opgelost_op, kanaal). Average number of working days between gemeld_op and opgelost_op for reports with gemeld_op in 2025 that have been solved, per categorie."
+    },
+    {
+      "id": "Q3",
+      "question": "Hoeveel van de in 2025 gemelde problemen waren op 31 december 2025 nog niet opgelost?",
+      "answer_format": "map niet_opgelost -> count",
+      "definition": "From meldingen (reports to the city: gemeld_op, categorie, CD_SECTOR, status, opgelost_op, kanaal). Reports with gemeld_op in 2025 that have no opgelost_op."
+    }
+  ],
+  "assumptions": [],
+  "open_questions": [],
+  "reason": ""
+}

@@ -28,12 +28,20 @@ Request changes only for problems that make an answer wrong or missing."""
 #     return (HERE / "checklist.md").read_text()
 
 
+def patient(agent):
+    """Rate limits (HTTP 429) are temporary: retry one request a few times (the client waits and honours
+    Retry-After), and the whole run twice with a growing pause, before a station gives up."""
+    agent.model.max_retries = 6
+    agent.retries, agent.delay_between_retries, agent.exponential_backoff = 2, 10, True
+    return agent
+
+
 def build(workspace):
-    return base_agent(
+    return patient(base_agent(
         workspace,
         instructions=(HERE / "instructions.md").read_text(),
         # skills=[HERE / "skills" / "review-checklist"],  # a folder with a SKILL.md (name + description on top)
         # tools=[checklist],                              # functions or Agno toolkits
         # effort="low",                                   # let the model reason first: low, medium or high
         # max_tool_calls=40,                              # the run stops after this many tool calls
-    )
+    ))

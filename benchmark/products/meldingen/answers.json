@@ -1,0 +1,21 @@
+{
+  "Q1": {
+    "fietspad": 423,
+    "graffiti": 326,
+    "sluikstort": 575,
+    "verlichting": 408,
+    "wegdek": 522,
+    "zwerfvuil": 875
+  },
+  "Q2": {
+    "fietspad": 9.03,
+    "graffiti": 8.24,
+    "sluikstort": 3.35,
+    "verlichting": 5.64,
+    "wegdek": 12.68,
+    "zwerfvuil": 2.15
+  },
+  "Q3": {
+    "niet_opgelost": 477
+  }
+}

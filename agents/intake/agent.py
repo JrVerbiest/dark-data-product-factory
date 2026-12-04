@@ -28,8 +28,16 @@ Set "status" to "ready" when the data can answer every question."""
 #     return list_tables
 
 
+def patient(agent):
+    """Rate limits (HTTP 429) are temporary: retry one request a few times (the client waits and honours
+    Retry-After), and the whole run twice with a growing pause, before a station gives up."""
+    agent.model.max_retries = 6
+    agent.retries, agent.delay_between_retries, agent.exponential_backoff = 2, 10, True
+    return agent
+
+
 def build(workspace):
-    return base_agent(
+    return patient(base_agent(
         workspace,
         # Who the agent is and how it works. The city's rules from the interviews could go here,
         # or in a skill so implement and review can share them.
@@ -38,4 +46,4 @@ def build(workspace):
         # tools=[list_tables_tool(workspace)],           # functions or Agno toolkits
         # effort="low",                                  # let the model reason first: low, medium or high
         # max_tool_calls=40,                             # the run stops after this many tool calls
-    )
+    ))

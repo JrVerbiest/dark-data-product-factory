@@ -74,6 +74,10 @@ Residents (bevolking_*, koten, auto_huishoudens_*)
 - Rankings and growth lists only show neighbourhoods with at least 500 residents. When you compare years, that is 500 in the first year.
 - In 2025 Statbel redrew the sectors with new codes and names. auto_huishoudens_2025 does not join to the older
   years: compare 2022 and 2025 for the whole city only, never per sector.
+- Cars and households (auto_huishoudens_*): cars per household = cars / households. Per sector only inside one year
+  (sector ZZZZ is not a neighbourhood); between 2022 and 2025 only for the whole city.
+- First names (voornamen_mannen, voornamen_vrouwen): one row per name with the number of residents, 2026. A name can
+  be in both files; say whether the question wants a name per gender or men and women added up.
 - The files are not uniform: bevolking_* and auto_huishoudens_2022 are delimited by |, auto_huishoudens_2025 by ;, numbers use a decimal comma,
   and the date format differs between years.
 

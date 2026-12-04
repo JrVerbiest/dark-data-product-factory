@@ -38,3 +38,5 @@ agents/implement/dbt/dbt_packages/
 
 # score_full.py logs (in-between and final results of each run)
 score_logs/
+PROGRESS.md
+score_full.py
