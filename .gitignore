@@ -35,3 +35,6 @@ agents/implement/dbt/dbt_packages/
 
 # macOS
 .DS_Store
+
+# score_full.py logs (in-between and final results of each run)
+score_logs/
